@@ -15,7 +15,7 @@ Este repositorio es un escaparate independiente. Todas las pantallas, datos y ej
 | [Radar de información](casos/radar-informacion.md) | Curación, clasificación y control editorial |
 | [Mesa de agentes de IA](casos/mesa-agentes.md) | Coordinación, evidencia y revisión humana |
 
-[Demostraciones interactivas (HTML)](index.html) · [Tarjeta digital](https://nicolas-munoz-cabello.vercel.app/)
+[**Abrir demostraciones interactivas**](https://nmunozcab.github.io/portafolio/) · [Código de las demos](index.html) · [Tarjeta digital](https://nicolas-munoz-cabello.vercel.app/)
 
 ## Enfoque
 
