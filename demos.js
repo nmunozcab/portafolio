@@ -53,10 +53,23 @@ const filtrar = () => {
   }).join("");
 };
 
-// Agentes: la aprobación final siempre es de una persona
+// Agentes: cada tarea avanza al cumplir una condición; la aprobación final siempre es de una persona
+const tareas = [["Reporte", true, true], ["Planilla", true, false], ["Correo", false, false]];
+const pasosTarea = ["revisada", "probada", "aprobada"];
+const marcada = (paso, i) => $(paso + i).checked;
+const etapa = (i) => (!marcada("revisada", i) ? 0 : !marcada("probada", i) ? 1 : !marcada("aprobada", i) ? 2 : 3);
+$("tareas").innerHTML = tareas.map(([nombre, ...lista], i) => `<tr><td>${nombre}</td>${pasosTarea.map((p, k) =>
+  `<td><label class="marca-paso"><input type="checkbox" id="${p}${i}" aria-label="${nombre}: ${p}"${lista[k] ? " checked" : ""}></label></td>`).join("")}</tr>`).join("");
+
 const aprobar = () => {
-  const faltan = [!$("revisada").checked && "resolver la observación", !$("probada").checked && "pasar las pruebas"].filter(Boolean);
-  $("mesa-total").textContent = faltan.length ? `Detenida: falta ${faltan.join(" y ")}.` : "Lista para que una persona la apruebe.";
+  tareas.forEach((_, i) => {
+    const lista = marcada("revisada", i) && marcada("probada", i);
+    $("aprobada" + i).disabled = !lista;
+    if (!lista) $("aprobada" + i).checked = false;
+  });
+  const n = tareas.map((_, i) => etapa(i)), esperan = n.filter((e) => e === 2).length, listas = n.filter((e) => e === 3).length;
+  $("mesa-total").textContent = listas === tareas.length ? "Todo aprobado."
+    : esperan ? `${cuantos(esperan, "tarea espera", "tareas esperan")} tu aprobación.` : "Nada por aprobar: faltan revisiones o pruebas.";
 };
 
 const actualizar = () => { auditar(); conciliar(); filtrar(); aprobar(); };

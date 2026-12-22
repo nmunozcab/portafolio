@@ -60,6 +60,8 @@ th:last-child,td:last-child{padding-right:0}
 select{font:inherit;color:inherit;background:#fff;border:1px solid #8f99bb;border-radius:8px;padding:7px 6px;max-width:100%}
 label.linea{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:600}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--suelo);margin:0;flex:none}
+.marca-paso{display:grid;place-items:center start;min-height:32px;cursor:pointer}
+input:disabled{opacity:.45;cursor:not-allowed}
 input[type=range]{width:100%;height:32px;accent-color:var(--suelo);margin:0 0 10px;display:block}
 .demo .total{border-top:2px solid var(--tinta);margin-top:6px;padding-top:14px;color:var(--tinta);font-weight:600;font-size:1rem;min-height:4.4em}
 .caso:first-child{border-top:0}
@@ -106,7 +108,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
       <p><a href="https://github.com/nmunozcab/portafolio/blob/main/casos/automatizacion-auditorias.md">Detalle de auditorías</a></p>
     </div>
     <div class="demo">
-      <canvas class="grafico" id="g-aud" role="img" aria-label="Registros agrupados según su resultado: cambió, falta, nuevo o igual. El detalle está en la tabla."></canvas>
+      <canvas class="grafico" id="g-aud" role="img" aria-label="Comparación de cada registro, antes y hoy. El detalle está en la tabla."></canvas>
       <table><thead><tr><th>Caso</th><th>Antes</th><th>Hoy</th><th>Estado</th></tr></thead><tbody id="aud"></tbody></table>
       <label class="linea"><input type="checkbox" id="completa" checked> La información de hoy llegó completa</label>
       <p class="total" id="aud-total" aria-live="polite"></p>
@@ -120,7 +122,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
       <p><a href="https://github.com/nmunozcab/portafolio/blob/main/casos/gestion-comunidades.md">Detalle de comunidades</a></p>
     </div>
     <div class="demo">
-      <canvas class="grafico" id="g-pagos" role="img" aria-label="Transferencias apiladas sobre la cuota que pagan o sin asignar. El detalle está en la tabla."></canvas>
+      <canvas class="grafico" id="g-pagos" role="img" aria-label="Transferencias del banco ubicadas en la cuota que pagan. El detalle está en la tabla."></canvas>
       <table><thead><tr><th>Pago</th><th>Monto</th><th>Corresponde a</th></tr></thead><tbody id="pagos"></tbody></table>
       <p class="total" id="pagos-total" aria-live="polite"></p>
     </div>
@@ -133,7 +135,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
       <p><a href="https://github.com/nmunozcab/portafolio/blob/main/casos/radar-informacion.md">Detalle del radar</a></p>
     </div>
     <div class="demo">
-      <canvas class="grafico" id="g-radar" role="img" aria-label="Barras con el puntaje de cada tema y una línea con el mínimo. El detalle está en la tabla."></canvas>
+      <canvas class="grafico" id="g-radar" role="img" aria-label="Filtro que separa los temas que llegan de los que vale la pena leer. El detalle está en la tabla."></canvas>
       <label class="linea" for="umbral">Puntaje mínimo: <output id="umbral-v">70</output></label>
       <input type="range" id="umbral" min="30" max="95" value="70">
       <table><thead><tr><th>Tema</th><th>Puntaje</th><th>Estado</th></tr></thead><tbody id="temas"></tbody></table>
@@ -142,14 +144,13 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
 
   <section class="caso" id="mesa-agentes">
     <div>
-      <h2>¿Está listo para aprobarse?</h2>
-      <p>Varios asistentes de IA trabajan en una tarea. Nada avanza sin revisión, pruebas y el visto bueno de una persona.</p>
+      <h2>¿Qué está listo para aprobar?</h2>
+      <p>Los asistentes de IA hacen las tareas y tú das el visto bueno. Sin revisión y pruebas, no se puede aprobar.</p>
       <p><a href="https://github.com/nmunozcab/portafolio/blob/main/casos/mesa-agentes.md">Detalle de la mesa de agentes</a></p>
     </div>
     <div class="demo">
-      <canvas class="grafico" id="g-mesa" role="img" aria-label="Escalera de cuatro pasos: propuesta, revisión, pruebas y aprobación de una persona. El estado se explica abajo."></canvas>
-      <label class="linea"><input type="checkbox" id="revisada"> La observación de la revisión está resuelta</label>
-      <label class="linea"><input type="checkbox" id="probada"> Las pruebas pasaron</label>
+      <canvas class="grafico" id="g-mesa" role="img" aria-label="Tablero kanban con las tareas en revisión, en pruebas, por aprobar y listas. El detalle está en la tabla."></canvas>
+      <table class="tablero"><thead><tr><th>Tarea</th><th>Revisada</th><th>Probada</th><th>Aprobada</th></tr></thead><tbody id="tareas"></tbody></table>
       <p class="total" id="mesa-total" aria-live="polite"></p>
     </div>
   </section>
@@ -159,8 +160,8 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <a href="https://www.linkedin.com/in/nmunozcb">LinkedIn</a>
   <a href="https://github.com/nmunozcab/portafolio">Código de esta página</a>
 </footer>
-<script src="demos.js"></script>
-<script src="graficos.js"></script>
-<script src="portada.js"></script>
+<script src="demos.js?v=2"></script>
+<script src="graficos.js?v=2"></script>
+<script src="portada.js?v=2"></script>
 </body>
 </html>

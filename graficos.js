@@ -46,6 +46,8 @@
 
     const pintar = () => {
       g.clearRect(0, 0, ancho, alto);
+      g.fillStyle = "#16224f";
+      for (const c of e.carriles || []) { g.beginPath(); g.roundRect(c.x, c.y, c.w, c.h, 10); g.fill(); }
       g.lineWidth = 1.5; g.strokeStyle = GUIA; g.setLineDash([4, 4]);
       for (const m of e.huecos || []) g.strokeRect(m.x, m.y, m.w, m.h);
       g.setLineDash([]);
@@ -67,10 +69,11 @@
         let x = 0, y = 0;
         for (const p of cubos) { x += p.x; y += p.y; }
         x /= cubos.length; y /= cubos.length;
-        g.font = letra(13, 700);
-        const w = g.measureText(b.nombre).width + 12;
+        const px = ancho < 480 ? 12 : 13;
+        g.font = letra(px, 700);
+        const w = g.measureText(b.nombre).width + 10;
         g.fillStyle = TINTA; g.beginPath(); g.roundRect(x - w / 2, y - 11, w, 22, 6); g.fill();
-        texto({ t: b.nombre, x, y, color: "#fff", peso: 700 });
+        texto({ t: b.nombre, x, y, px, color: "#fff", peso: 700 });
       }
     };
 
@@ -80,7 +83,7 @@
       antes = t;
       for (let s = 0; s < pasos; s++) for (const cubos of bloques.values()) for (const p of cubos) {
         if (armado) {
-          const fx = p.suelto ? Math.sin(t / 900 + p.r * 40) * 7 : 0, fy = p.suelto ? Math.cos(t / 1100 + p.q * 40) * 7 : 0;
+          const fx = p.suelto ? Math.sin(t / 900 + p.r * 40) * 3 : 0, fy = p.suelto ? Math.cos(t / 1100 + p.q * 40) * 3 : 0;
           p.vx = (p.vx + (p.tx + fx - p.x) * p.k) * 0.84; p.vy = (p.vy + (p.ty + fy - p.y) * p.k) * 0.84;
         } else {
           p.vx += Math.sin(p.y / 60 + t / 600) * 0.1; p.vy += Math.cos(p.x / 60 + t / 700) * 0.1;
@@ -135,68 +138,77 @@
     return apuntar;
   };
 
-  // Columnas con bloques apilados, compartidas por dos gráficos
-  const columnas = (w, h, nombres, alturaBloque) => {
-    const base = h - 38, paso = (w - 32) / nombres.length, bw = Math.min(paso - 14, 104);
-    return {
-      base, bw, x: (i) => 16 + paso * i + (paso - bw) / 2, y: (nivel) => base - (nivel + 1) * alturaBloque - nivel * 6,
-      ejes: [{ x1: 12, y1: base + 1, x2: w - 12, y2: base + 1 }],
-      textos: nombres.map((t, i) => ({ t, x: 16 + paso * (i + 0.5), y: base + 20 }))
-    };
-  };
-
-  // Auditorías: cada registro cae en la columna de su resultado
+  // Auditorías: la foto anterior y la de hoy, registro por registro
   const auditoria = (w, h) => {
-    const alto = (h - 74) / 4, nombres = ["Cambió", "Falta", "Nuevo", "Igual"], c = columnas(w, h, nombres, alto), pila = [0, 0, 0, 0];
-    const completa = $("completa").checked;
-    return {
-      ejes: c.ejes, textos: c.textos,
-      bloques: registros.map(([id, antes], i) => {
-        const r = comparar(antes, $("hoy" + i).value), n = Math.max(0, nombres.indexOf(r === "Sin datos" ? "Igual" : r));
-        const b = { id, nombre: id, cols: 14, filas: 6, w: c.bw, h: alto, color: n === 3 ? BIEN : OJO };
-        return completa ? { ...b, x: c.x(n), y: c.y(pila[n]++) } : { ...b, color: POLVO, suelto: true, x: 20, y: 20, w: w - 40, h: c.base - 40 };
-      })
-    };
-  };
-
-  // Comunidades: cada transferencia llena la cuota a la que corresponde
-  const pagos = (w, h) => {
-    const alto = (h - 78) / 2, c = columnas(w, h, [...cuotas, "Sin asignar"], alto), pila = [0, 0, 0, 0];
-    return {
-      ejes: c.ejes, textos: c.textos,
-      huecos: cuotas.map((_, i) => ({ x: c.x(i), y: c.y(0), w: c.bw, h: alto })),
-      bloques: ["T-1", "T-2"].map((id) => {
-        const v = $(id).value, n = v ? cuotas.indexOf(v) : 3, nivel = pila[n]++;
-        return { id, nombre: id, cols: 14, filas: 13, x: c.x(n), y: c.y(nivel), w: c.bw, h: alto, color: n === 3 || nivel ? OJO : BIEN };
-      })
-    };
-  };
-
-  // Radar: largo de la barra = puntaje; la línea blanca es el mínimo
-  const radar = (w, h) => {
-    const x0 = 16, largo = w - 62, fila = (h - 34) / temas.length, minimo = +$("umbral").value, vistos = new Set(), textos = [];
-    const barras = temas.map(([tema, puntos], i) => {
-      const repetido = vistos.has(tema); vistos.add(tema);
-      const y = 26 + fila * i, fin = x0 + largo * puntos / 100;
-      textos.push({ t: repetido ? `${tema} (repetido)` : tema, x: x0, y: y + 8, lado: "left" }, { t: String(puntos), x: x0 + largo + 34, y: y + fila - 20, lado: "right", color: TEXTO, peso: 700, px: 14 });
-      return { id: "b" + i, cols: Math.round(puntos / 2), filas: 3, x: x0, y: y + 20, w: fin - x0, h: fila - 32, color: repetido ? APAGADO : puntos >= minimo ? OJO : BIEN };
+    const completa = $("completa").checked, fila = (h - 38) / 4, alto = Math.min(36, fila - 10), bw = Math.min(150, w * 0.25);
+    const xa = w < 480 ? 58 : 84, xb = w - bw - 18, medio = (xa + bw + xb) / 2;
+    const s = { bloques: [], huecos: [], ejes: [], textos: [{ t: "Antes", x: xa + bw / 2, y: 16 }, { t: "Hoy", x: xb + bw / 2, y: 16 }] };
+    registros.forEach(([id, antes], i) => {
+      const hoy = $("hoy" + i).value, r = completa ? comparar(antes, hoy) : "En pausa", ojo = ["Cambió", "Falta", "Nuevo"].includes(r), y = 32 + fila * i, cy = y + alto / 2;
+      const ficha = (lado, x, estado, color) => {
+        const falta = estado === NADA;
+        if (falta) s.huecos.push({ x, y, w: bw, h: alto });
+        s.bloques.push({ id: id + lado, nombre: estado, cols: 20, filas: 6, x, y, w: bw, h: alto, suelto: falta, color: falta ? POLVO : color });
+      };
+      ficha("a", xa, antes, BIEN);
+      ficha("b", xb, completa ? hoy : NADA, ojo ? OJO : BIEN);
+      s.textos.push({ t: id, x: 14, y: cy, lado: "left", color: TEXTO }, { t: r, x: medio, y: cy, color: ojo ? "#f5c542" : SUAVE, peso: ojo ? 700 : 600 });
+      s.ejes.push({ x1: xa + bw + 10, y1: cy, x2: medio - 34, y2: cy }, { x1: medio + 34, y1: cy, x2: xb - 6, y2: cy });
     });
-    const x = x0 + largo * minimo / 100;
-    textos.push({ t: `Mínimo ${minimo}`, x: Math.min(x, w - 46), y: 12, color: TEXTO });
-    return { bloques: barras, textos, corte: { x1: x, y1: 22, x2: x, y2: h - 8 } };
+    s.ejes = s.ejes.filter((l) => l.x2 > l.x1 + 4);
+    return s;
   };
 
-  // Agentes: cada paso listo se vuelve sólido; el último siempre lo da una persona
-  const pasos = (w, h) => {
-    const rev = $("revisada").checked, pru = $("probada").checked, c = columnas(w, h, ["Propuesta", "Revisión", "Pruebas", w < 380 ? "Persona" : "Una persona"], 0);
-    const listo = [true, rev, pru, rev && pru], cajas = listo.map((_, i) => { const a = (h - 66) * (0.34 + i * 0.22); return { x: c.x(i), y: c.base - a, w: c.bw, h: a }; });
+  // Comunidades: conciliación; cada transferencia viaja del banco a la cuota que paga
+  const pagos = (w, h) => {
+    const fila = (h - 38) / 3, alto = Math.min(52, fila - 14), bw = Math.min(110, w * 0.215), y = (i) => 34 + fila * i;
+    const xc = w * (w < 480 ? 0.52 : 0.6), pila = [0, 0, 0], borde = w * (w < 480 ? 0.3 : 0.36);
+    const asignada = (id) => cuotas.indexOf($(id).value);
+    const bloques = ["T-1", "T-2"].map((id, i) => {
+      const n = asignada(id), b = { id, nombre: id, cols: 14, filas: 8, w: bw, h: alto };
+      if (n < 0) return { ...b, x: 14, y: y(i), color: OJO };
+      const lugar = pila[n]++;
+      return { ...b, x: xc + lugar * (bw + 10), y: y(n), color: lugar ? OJO : BIEN };
+    });
+    bloques.push({ id: "copia", nombre: "Repetida", cols: 14, filas: 8, x: 14, y: y(2), w: bw, h: alto, color: APAGADO });
     return {
-      ejes: c.ejes, textos: c.textos, huecos: cajas.filter((_, i) => !listo[i]),
-      bloques: cajas.map((k, i) => ({ id: "p" + i, cols: 12, filas: 7 + i * 4, ...k, suelto: !listo[i], color: !listo[i] ? POLVO : i === 3 ? OJO : BIEN }))
+      bloques,
+      huecos: [...["T-1", "T-2"].flatMap((id, i) => (asignada(id) < 0 ? [] : [{ x: 14, y: y(i), w: bw, h: alto }])), ...cuotas.map((_, i) => ({ x: xc, y: y(i), w: bw, h: alto }))],
+      ejes: [{ x1: borde, y1: 12, x2: borde, y2: h - 12 }],
+      textos: [{ t: "Banco", x: 14, y: 16, lado: "left" }, { t: "Cuotas", x: xc, y: 16, lado: "left" },
+        ...cuotas.flatMap((c, i) => [{ t: c, x: xc - 12, y: y(i) + alto / 2 - 9, lado: "right", color: TEXTO, peso: 700 },
+          { t: ["Falta", "Pagada", "De más"][pila[i]], x: xc - 12, y: y(i) + alto / 2 + 9, lado: "right", px: 12, color: pila[i] === 1 ? SUAVE : "#f5c542" }])]
     };
   };
 
-  const todos = [["g-aud", auditoria], ["g-pagos", pagos], ["g-radar", radar], ["g-mesa", pasos]].map(([id, f]) => crear($(id), f));
+  // Radar: un filtro; cruza solo lo que llega al mínimo y no está repetido
+  const radar = (w, h) => {
+    const minimo = +$("umbral").value, vistos = new Set(), fila = (h - 38) / 4, alto = Math.min(38, fila - 9), bw = Math.min(180, w * 0.4), medio = w / 2;
+    let pasan = 0;
+    const bloques = temas.map(([tema, puntos], i) => {
+      const repetido = vistos.has(tema), pasa = !repetido && puntos >= minimo; vistos.add(tema);
+      return { id: "n" + i, nombre: `${tema.split(" ")[0]} ${puntos}`, cols: 22, filas: 5, w: bw, h: alto,
+        x: pasa ? w - bw - 14 : 14, y: 32 + fila * (pasa ? pasan++ : i), color: pasa ? OJO : repetido ? APAGADO : BIEN };
+    });
+    return { bloques, corte: { x1: medio, y1: 28, x2: medio, y2: h - 10 },
+      textos: [{ t: "Llegan", x: 14, y: 16, lado: "left" }, { t: `Mínimo ${minimo}`, x: medio, y: 16, color: TEXTO, peso: 700 }, { t: "Para revisar", x: w - 14, y: 16, lado: "right" }] };
+  };
+
+  // Agentes: tablero kanban; cada tarjeta avanza de columna según lo que ya cumplió
+  const kanban = (w, h) => {
+    const m = w < 480 ? 6 : 10, cw = (w - m * 5) / 4, fila = (h - 48) / 3, alto = Math.min(56, fila - 10), pila = [0, 0, 0, 0];
+    const nombres = ["Revisión", "Pruebas", "Por aprobar", "Listo"], x = (i) => m + i * (cw + m);
+    return {
+      carriles: nombres.map((_, i) => ({ x: x(i), y: 34, w: cw, h: h - 44 })),
+      textos: nombres.map((t, i) => ({ t, x: x(i) + cw / 2, y: 18, px: w < 480 ? 12 : 13, color: i === 2 ? "#f5c542" : SUAVE })),
+      bloques: tareas.map(([nombre], i) => {
+        const n = etapa(i);
+        return { id: nombre, nombre, cols: 14, filas: 8, x: x(n) + 6, y: 44 + fila * pila[n]++, w: cw - 14, h: alto, color: n === 2 ? OJO : BIEN };
+      })
+    };
+  };
+
+  const todos = [["g-aud", auditoria], ["g-pagos", pagos], ["g-radar", radar], ["g-mesa", kanban]].map(([id, f]) => crear($(id), f));
   const refrescar = () => todos.forEach((f) => f());
   document.addEventListener("input", refrescar);
   document.fonts?.load(letra(13), "Aá").then(refrescar, () => {});

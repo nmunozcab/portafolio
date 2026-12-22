@@ -1,4 +1,4 @@
-// Portada: miles de cubos sueltos que se arman en gráficos 3D. Es una ilustración, no muestra datos.
+// Portada: miles de cubos sueltos que arman en 3D las cuatro ideas: revisar, conciliar, filtrar y aprobar.
 // Al tocarla pasa al siguiente. Con "reducir movimiento" se ve quieta.
 (() => {
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
@@ -8,16 +8,13 @@
   const LADO = 240;
   const trazo = (c, d, ancho) => { c.lineWidth = ancho; c.stroke(new Path2D(d)); };
   const punto = (c, x, y, r) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
-  const barra = (c, i, h) => c.fillRect(4 + i * 19, 92 - h, 15.5, h);
-  const arco = (c, de, a) => { c.lineWidth = 22; c.beginPath(); c.arc(50, 50, 34, de * Math.PI * 2, a * Math.PI * 2); c.stroke(); };
-  const RED = [[14, 30, 7], [40, 12, 6], [50, 50, 12], [20, 78, 8], [84, 28, 8], [80, 76, 9]];
 
-  // Cada figura: parte azul y parte blanca, en un cuadro de 100 x 100
+  // Las cuatro ideas del portafolio: parte azul y parte blanca, en un cuadro de 100 x 100
   const FIGURAS = [
-    [(c) => [22, 36, 50].forEach((h, i) => barra(c, i, h)), (c) => [68, 88].forEach((h, i) => barra(c, i + 3, h))], // barras
-    [(c) => arco(c, 0.13, 0.72), (c) => arco(c, 0.755, 1.095)], // anillo
-    [(c) => { trazo(c, "M6 6V94H96", 5); [[20, 74], [38, 56], [56, 64], [74, 34], [92, 14]].forEach(([x, y]) => punto(c, x, y, 5.5)); }, (c) => trazo(c, "M20 74L38 56L56 64L74 34L92 14", 6)], // línea
-    [(c) => RED.forEach(([x, y, r], i) => { if (i !== 2) { punto(c, x, y, r); } }), (c) => { RED.forEach(([x, y]) => trazo(c, `M50 50L${x} ${y}`, 3)); punto(c, 50, 50, 13); }] // red
+    [(c) => [[12, 40], [34, 30], [56, 22], [78, 32]].forEach(([y, w]) => c.fillRect(4, y, w, 11)), (c) => trazo(c, "M36 54L54 80L95 16", 14)], // registros revisados
+    [(c) => { c.lineWidth = 11; c.beginPath(); c.arc(50, 50, 42, 0, 7); c.stroke(); }, (c) => { trazo(c, "M66 36C62 24 36 24 36 38C36 52 66 47 66 62C66 77 38 77 34 64", 9); trazo(c, "M50 17V83", 7); }], // pago
+    [(c) => c.fill(new Path2D("M6 34H94L60 66V94H40V66Z")), (c) => [[22, 18, 8], [44, 10, 7], [62, 20, 8], [82, 11, 7]].forEach(([x, y, r]) => punto(c, x, y, r))], // filtro
+    [(c) => [3, 36, 69].forEach((x) => { c.lineWidth = 4; c.strokeRect(x, 8, 28, 84); }), (c) => [[8, 14], [8, 38], [8, 62], [41, 14], [41, 38], [74, 14]].forEach(([x, y]) => c.fillRect(x, y, 18, 18))] // kanban
   ];
 
   const muestrear = (dibujar) => {
@@ -219,7 +216,7 @@
   const portada = crear(lienzo, FIGURAS, (w, h, grande) => ({
     cx: w * (grande ? 0.75 : 0.5), cy: h * 0.5, tam: grande ? Math.min(w * 0.34, h * 0.7) : Math.min(w * 0.8, h * 0.8)
   }));
-  // Una vuelta de presentación y se queda en las barras; después, manda quien toca
+  // Una vuelta de presentación y vuelve a la primera; después, manda quien toca
   let n = 0;
   const ver = (k) => { n = k % FIGURAS.length; portada.mostrar(n); };
   const guion = quieto.matches ? [] : [1, 2, 3, 4].map((k) => setTimeout(ver, 800 + k * 3200, k));

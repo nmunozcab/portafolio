@@ -18,9 +18,9 @@ Separar los roles de coordinación, implementación, revisión y pruebas. Regist
 
 ## Ejemplo reproducible
 
-Simulación de una solicitud para generar un reporte. Se verifica el alcance, se prepara una propuesta, se registra una observación, se prueba con datos ficticios y se presenta para aprobación humana.
+Tablero kanban con tres tareas ficticias: Reporte espera aprobación, Planilla está en pruebas y Correo en revisión.
 
-**Resultado esperado:** Avanza por etapas. Una observación sin resolver bloquea la aprobación final. No afirma que se ejecuten agentes externos.
+**Resultado esperado:** Cada tarea avanza al cumplir revisión y pruebas. Sin ellas no se puede aprobar, y la aprobación siempre la da una persona.
 
 [Probar la demo](https://nmunozcab.github.io/portafolio/#mesa-agentes)
 
