@@ -22,7 +22,7 @@ Cuatro noticias de ejemplo: dos versiones de un tema, una guía práctica y un a
 
 **Resultado esperado:** Conserva una versión por tema, ordena las candidatas restantes y marca el contenido con fuente insuficiente para investigación, sin publicar.
 
-[Abrir demostración HTML](../index.html#radar-informacion)
+[Probar la demo](https://nmunozcab.github.io/portafolio/#radar-informacion)
 
 ## Alcance y confidencialidad
 

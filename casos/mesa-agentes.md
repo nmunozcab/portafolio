@@ -22,7 +22,7 @@ Simulación de una solicitud para generar un reporte. Se verifica el alcance, se
 
 **Resultado esperado:** Avanza por etapas. Una observación sin resolver bloquea la aprobación final. No afirma que se ejecuten agentes externos.
 
-[Abrir demostración HTML](../index.html#mesa-agentes)
+[Probar la demo](https://nmunozcab.github.io/portafolio/#mesa-agentes)
 
 ## Alcance y confidencialidad
 

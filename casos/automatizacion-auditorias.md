@@ -22,7 +22,7 @@ Corte anterior: A-001 abierto, A-002 abierto, A-003 cerrado. Corte nuevo complet
 
 **Resultado esperado:** 1 alta, 1 modificación, 1 sin cambio y 1 ausencia para revisión; no se elimina nada. Si el corte es incompleto se bloquea la comparación.
 
-[Abrir demostración HTML](../index.html#automatizacion-auditorias)
+[Probar la demo](https://nmunozcab.github.io/portafolio/#automatizacion-auditorias)
 
 ## Alcance y confidencialidad
 

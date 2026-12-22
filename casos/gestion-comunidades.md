@@ -22,7 +22,7 @@ Tres cuotas ficticias de $10.000; dos transferencias distintas de $10.000 y una 
 
 **Resultado esperado:** 1 cuota saldada; $20.000 pendientes; $10.000 sin clasificar; $0 añadido por la fila duplicada.
 
-[Abrir demostración HTML](../index.html#gestion-comunidades)
+[Probar la demo](https://nmunozcab.github.io/portafolio/#gestion-comunidades)
 
 ## Alcance y confidencialidad
 

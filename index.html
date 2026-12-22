@@ -1,8 +1,130 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Portafolio de casos y demos ilustrativas de transformación digital."><title>Portafolio | Nicolás Muñoz Cabello</title><style>
-:root{color-scheme:dark;--bg:#101c2b;--panel:#17283b;--text:#edf4fb;--muted:#b8c9da;--mint:#82decd}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.55}header,main,footer{max-width:1150px;margin:auto;padding:28px 22px}header{padding-top:48px}h1{font-size:clamp(34px,6vw,62px);letter-spacing:-.04em;line-height:1.05;max-width:850px;margin:.2em 0}.kicker{font-size:13px;letter-spacing:.12em;color:var(--mint);font-weight:700}p{color:var(--muted)}a{color:var(--mint)}nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}nav a{background:#23394e;border:1px solid #37576d;padding:10px 14px;border-radius:999px;text-decoration:none}section{background:var(--panel);border-radius:22px;margin:24px 0;padding:26px;scroll-margin-top:14px;border:1px solid #2f465a}section h2{font-size:30px;line-height:1.1;margin:.25em 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}img{width:100%;border-radius:12px;display:block;border:1px solid #37576d}.panel{background:#101e2d;border-radius:12px;padding:18px;margin-top:14px}.result{border-left:4px solid var(--mint);font-weight:600;padding:12px;background:#23394e;white-space:pre-line;margin:14px 0 0;color:var(--text)}label{display:block;cursor:pointer}input{accent-color:var(--mint);margin:8px 8px 8px 0}.note{font-size:13px}.flow{color:var(--mint);font-size:14px;font-weight:600}button{font:inherit}a:focus,button:focus,input:focus{outline:2px solid #fff;outline-offset:3px}@media(max-width:760px){.grid{grid-template-columns:1fr}section{padding:18px}}
-</style></head><body><header><div class="kicker">NICOLÁS MUÑOZ CABELLO · PORTAFOLIO</div><h1>Tecnología para simplificar tu negocio.</h1><p>Cuatro casos de demostración, con datos ficticios y controles que puedes probar. No contienen código de producción ni información de clientes.</p><nav><a href="#gestion-comunidades">Gestión de comunidades</a><a href="#automatizacion-auditorias">Automatización de auditorías</a><a href="#radar-informacion">Radar de información</a><a href="#mesa-agentes">Mesa de agentes de IA</a></nav></header><main><section id="gestion-comunidades"><div class="kicker">01 · CONTROL FINANCIERO</div><h2>Gestión de comunidades</h2><div class="grid"><div><p>Una comunidad administra cuotas y pagos en planillas dispersas. Conciliar transferencias exige revisar cada movimiento.</p><p>Separar las obligaciones emitidas de los ingresos, conciliar transferencias con identificadores únicos y dejar los pagos no identificados en una bandeja de revisión.</p><div class="flow">Cuotas → Movimientos bancarios → Conciliación → Cierre y reportes</div><p><a href="https://github.com/nmunozcab/portafolio/blob/main/casos/gestion-comunidades.md">Ficha y alcance técnico</a></p><div class="panel"><div class="kicker">PRUEBA INTERACTIVA · SIMULACIÓN</div><label><input id="identify" type="checkbox"> Identificar la segunda transferencia</label><label><input id="duplicate" type="checkbox" checked> Incluir fila bancaria duplicada</label><p id="out0" class="result" aria-live="polite"></p></div></div><div><img src="assets/gestion-comunidades.svg" alt="Vista conceptual de Gestión de comunidades"><p class="note">Ilustración del escenario inicial; los controles recalculan el resultado de la demostración.</p><p class="note">La demo es una reconstrucción simplificada. No realiza transacciones ni contiene personas, cuentas o movimientos bancarios reales.</p></div></div></section><section id="automatizacion-auditorias"><div class="kicker">02 · TRAZABILIDAD</div><h2>Automatización de auditorías</h2><div class="grid"><div><p>Recorrer un portal autorizado, copiar información y comparar cada registro manualmente consume tiempo y dificulta saber cuándo cambió.</p><p>Capturar una instantánea completa, validar estructura y completitud, comparar con la última captura confirmada y proponer revisión de cambios y ausencias sin borrar registros por defecto.</p><div class="flow">Portal autorizado → Captura → Validación → Comparación → Evidencia</div><p><a href="https://github.com/nmunozcab/portafolio/blob/main/casos/automatizacion-auditorias.md">Ficha y alcance técnico</a></p><div class="panel"><div class="kicker">PRUEBA INTERACTIVA · SIMULACIÓN</div><label><input id="complete" type="checkbox" checked> Captura nueva completa y validada</label><p>Quita la marca para simular una captura incompleta.</p><p id="out1" class="result" aria-live="polite"></p></div></div><div><img src="assets/automatizacion-auditorias.svg" alt="Vista conceptual de Automatización de auditorías"><p class="note">Ilustración del escenario inicial; los controles recalculan el resultado de la demostración.</p><p class="note">Portal y registros simulados, sin URLs, credenciales, operadores ni documentos reales. La demo no navega ni extrae datos externos.</p></div></div></section><section id="radar-informacion"><div class="kicker">03 · CURACIÓN Y CONTENIDO</div><h2>Radar de información</h2><div class="grid"><div><p>Hay muchas fuentes y temas posibles. Seleccionar información relevante y evitar duplicados requiere criterio y revisión.</p><p>Normalizar candidatas, detectar coincidencias, aplicar una puntuación transparente de relevancia y calidad, y dejar una cola de borradores para aprobación editorial.</p><div class="flow">Fuentes → Normalización → Ranking → Borrador → Revisión</div><p><a href="https://github.com/nmunozcab/portafolio/blob/main/casos/radar-informacion.md">Ficha y alcance técnico</a></p><div class="panel"><div class="kicker">PRUEBA INTERACTIVA · SIMULACIÓN</div><label for="threshold">Umbral editorial: <output id="thresholdVal">70</output> puntos</label><input type="range" id="threshold" min="40" max="95" value="70"><p>Se requiere revisión humana antes de cualquier publicación.</p><p id="out2" class="result" aria-live="polite"></p></div></div><div><img src="assets/radar-informacion.svg" alt="Vista conceptual de Radar de información"><p class="note">Ilustración del escenario inicial; los controles recalculan el resultado de la demostración.</p><p class="note">Titulares inventados, criterios ilustrativos. No se consultan noticias reales ni se publica automáticamente.</p></div></div></section><section id="mesa-agentes"><div class="kicker">04 · COORDINACIÓN Y QA</div><h2>Mesa de agentes de IA</h2><div class="grid"><div><p>Cuando varios asistentes trabajan sobre una tarea, sus respuestas pueden perder contexto o producir propuestas sin evidencia.</p><p>Separar los roles de coordinación, implementación, revisión y pruebas. Registrar decisiones, evidencias, riesgos y criterios de aceptación; la aprobación humana permanece como control final.</p><div class="flow">Solicitud → Plan → Implementación → Revisión → Aprobación</div><p><a href="https://github.com/nmunozcab/portafolio/blob/main/casos/mesa-agentes.md">Ficha y alcance técnico</a></p><div class="panel"><div class="kicker">PRUEBA INTERACTIVA · SIMULACIÓN</div><label><input id="resolved" type="checkbox"> Observación de revisión resuelta</label><label><input id="tested" type="checkbox"> Pruebas con datos ficticios aprobadas</label><p id="out3" class="result" aria-live="polite"></p></div></div><div><img src="assets/mesa-agentes.svg" alt="Vista conceptual de Mesa de agentes de IA"><p class="note">Ilustración del escenario inicial; los controles recalculan el resultado de la demostración.</p><p class="note">Flujo de estados demostrativo, sin llamadas a modelos o ejecución de agentes reales.</p></div></div></section></main><footer><p><a href="https://nicolas-munoz-cabello.vercel.app/">Conversemos sobre tu negocio</a> · <a href="https://github.com/nmunozcab/portafolio">Repositorio público</a></p></footer><script>function financial(identify,dupe){let list=[{id:"T-1",amount:10000,match:"C-001"},{id:"T-2",amount:10000,match:identify?"C-002":null}];if(dupe)list.push(list[0]);let unique=[...new Map(list.map(x=>[x.id,x])).values()];return {received:unique.reduce((s,x)=>s+x.amount,0),pending:30000-unique.filter(x=>x.match).reduce((s,x)=>s+x.amount,0),unmatched:unique.filter(x=>!x.match).reduce((s,x)=>s+x.amount,0),dup:list.length-unique.length};}
-function audit(complete){if(!complete)return null;let prior={"A-001":"Abierto","A-002":"Abierto","A-003":"Cerrado"},next={"A-001":"Cerrado","A-002":"Abierto","A-004":"Abierto"};return {new:Object.keys(next).filter(k=>!(k in prior)).length,changed:Object.keys(next).filter(k=>k in prior&&next[k]!==prior[k]).length,unchanged:Object.keys(next).filter(k=>next[k]===prior[k]).length,missing:Object.keys(prior).filter(k=>!(k in next)).length};}
-function radar(threshold){let list=[{key:"procesos",score:92},{key:"datos",score:83},{key:"datos",score:83},{key:"rumor",score:35}];let seen=new Set(),dedup=list.filter(x=>{if(seen.has(x.key))return false;seen.add(x.key);return true});return {duplicate:list.length-dedup.length,review:dedup.filter(x=>x.score>=threshold).length,verify:dedup.filter(x=>x.score<threshold).length};}
-function mesa(resolved,tested){return resolved&&tested?"Lista para aprobación humana":"Bloqueada: "+(!resolved?"observación pendiente":"pruebas pendientes");}
-function run(){const q=id=>document.getElementById(id),clp=n=>"$"+n.toLocaleString("es-CL");let f=financial(q("identify").checked,q("duplicate").checked);q("out0").textContent="Ingresos únicos: "+clp(f.received)+"\nPendiente de pago: "+clp(f.pending)+"\nSin clasificar: "+clp(f.unmatched)+"\nFilas duplicadas excluidas: "+f.dup;let a=audit(q("complete").checked);q("out1").textContent=a?"Altas: "+a.new+" · Modificaciones: "+a.changed+"\nSin cambios: "+a.unchanged+" · Ausencias a revisar: "+a.missing:"Comparación bloqueada: falta validar la captura. No se propone borrar nada.";let t=Number(q("threshold").value),r=radar(t);q("thresholdVal").textContent=t;q("out2").textContent="Duplicados excluidos: "+r.duplicate+"\nBorradores para revisión: "+r.review+"\nVerificación adicional: "+r.verify;q("out3").textContent=mesa(q("resolved").checked,q("tested").checked);}
-document.querySelectorAll("input").forEach(e=>e.addEventListener("input",run));run();</script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portafolio | Nicolás Muñoz Cabello</title>
+<meta name="description" content="Cuatro demos interactivas de datos, automatización y control de procesos, con datos ficticios.">
+<meta name="theme-color" content="#14204a">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap">
+<style>
+:root{--suelo:#14204a;--tinta:#0c1432;--acento:#f5c542;--claro:#f4f6fb;--suave:#c9d2f0;--gris:#4d5678;--linea:#d3d9ea}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--suelo);color:#fff;font:400 17px/1.55 Onest,system-ui,sans-serif}
+.ancho{max-width:1120px;margin:auto;padding-inline:20px}
+h1,h2,p{margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.05;letter-spacing:-.035em;max-width:14ch}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.12;letter-spacing:-.025em}
+a{color:var(--acento);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+.demo :focus-visible{outline-color:var(--suelo)}
+header{padding-block:32px 56px}
+.marca{display:flex;align-items:center;gap:14px;margin-bottom:56px;line-height:1.35}
+.marca img{width:48px;height:48px}
+.marca span{display:block;color:var(--suave);font-size:.94rem}
+header p{margin-top:18px;color:var(--suave);max-width:46ch;font-size:1.1rem}
+.caso{border-top:1px solid #34437c;padding-block:48px;display:grid;gap:28px;scroll-margin-top:8px}
+.caso p{margin-top:14px;color:var(--suave);max-width:42ch}
+.demo{background:var(--claro);color:var(--tinta);border-radius:16px;padding:20px;min-width:0}
+.demo p{margin:0;color:var(--gris);font-size:.94rem;max-width:none}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.97rem}
+th{text-align:left;font-weight:600;color:var(--gris);font-size:.86rem;padding:0 10px 8px 0}
+td{border-top:1px solid var(--linea);padding:9px 10px 9px 0;height:50px}
+th:last-child,td:last-child{padding-right:0}
+.estado{font-weight:600}
+.estado.ojo{background:var(--acento);border-radius:6px;padding:3px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.estado.no{color:var(--gris);font-weight:400}
+select{font:inherit;color:inherit;background:#fff;border:1px solid #8f99bb;border-radius:8px;padding:7px 6px;max-width:100%}
+label.linea{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:600}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--suelo);margin:0;flex:none}
+input[type=range]{width:100%;height:32px;accent-color:var(--suelo);margin:0 0 10px;display:block}
+.demo .total{border-top:2px solid var(--tinta);margin-top:6px;padding-top:14px;color:var(--tinta);font-weight:600;font-size:1rem;min-height:4.4em}
+.caso:last-child{border-bottom:1px solid #34437c}
+footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
+@media(max-width:480px){
+  .demo{padding:16px 14px}
+  table{font-size:.88rem}
+  th{font-size:.8rem}
+  th,td{padding-right:6px}
+  select{padding:7px 2px}
+}
+@media(max-width:350px){.demo{padding:14px 10px}table{font-size:.82rem}th,td{padding-right:4px}.estado.ojo{padding:3px 5px}}
+@media(min-width:860px){
+  header{padding-block:40px 88px}
+  .caso{grid-template-columns:4fr 6fr;gap:64px;padding-block:72px;align-items:start}
+  .demo{padding:28px}
+  .demo .total{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="ancho">
+  <div class="marca"><img src="assets/logo.svg" alt=""><div><strong>Nicolás Muñoz Cabello</strong><span>Ingeniero de Datos y Contador Auditor</span></div></div>
+  <h1>Cuatro ideas que puedes probar</h1>
+  <p>Cambia los valores y mira qué pasa. Son simulaciones con datos ficticios.</p>
+</header>
+<main class="ancho">
+  <section class="caso" id="automatizacion-auditorias">
+    <div>
+      <h2>¿Qué cambió desde la última revisión?</h2>
+      <p>Comparar registros a mano toma horas. Aquí se compara solo y muestra qué revisar, sin borrar nada.</p>
+      <p><a href="https://github.com/nmunozcab/portafolio/blob/main/casos/automatizacion-auditorias.md">Detalle de auditorías</a></p>
+    </div>
+    <div class="demo">
+      <table><thead><tr><th>Caso</th><th>Antes</th><th>Hoy</th><th>Estado</th></tr></thead><tbody id="aud"></tbody></table>
+      <label class="linea"><input type="checkbox" id="completa" checked> La información de hoy llegó completa</label>
+      <p class="total" id="aud-total" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="caso" id="gestion-comunidades">
+    <div>
+      <h2>¿Quién pagó y quién falta?</h2>
+      <p>Tres cuotas de $10.000 y un banco que repite una transferencia. Asigna cada pago y las cuentas se ordenan.</p>
+      <p><a href="https://github.com/nmunozcab/portafolio/blob/main/casos/gestion-comunidades.md">Detalle de comunidades</a></p>
+    </div>
+    <div class="demo">
+      <table><thead><tr><th>Pago</th><th>Monto</th><th>Corresponde a</th></tr></thead><tbody id="pagos"></tbody></table>
+      <p class="total" id="pagos-total" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="caso" id="radar-informacion">
+    <div>
+      <h2>¿Qué vale la pena leer?</h2>
+      <p>Descarta lo repetido y filtra por puntaje. Una persona decide qué se publica.</p>
+      <p><a href="https://github.com/nmunozcab/portafolio/blob/main/casos/radar-informacion.md">Detalle del radar</a></p>
+    </div>
+    <div class="demo">
+      <label class="linea" for="umbral">Puntaje mínimo: <output id="umbral-v">70</output></label>
+      <input type="range" id="umbral" min="30" max="95" value="70">
+      <table><thead><tr><th>Tema</th><th>Puntaje</th><th>Estado</th></tr></thead><tbody id="temas"></tbody></table>
+    </div>
+  </section>
+
+  <section class="caso" id="mesa-agentes">
+    <div>
+      <h2>¿Está listo para aprobarse?</h2>
+      <p>Varios asistentes de IA trabajan en una tarea. Nada avanza sin revisión, pruebas y el visto bueno de una persona.</p>
+      <p><a href="https://github.com/nmunozcab/portafolio/blob/main/casos/mesa-agentes.md">Detalle de la mesa de agentes</a></p>
+    </div>
+    <div class="demo">
+      <label class="linea"><input type="checkbox" id="revisada"> La observación de la revisión está resuelta</label>
+      <label class="linea"><input type="checkbox" id="probada"> Las pruebas pasaron</label>
+      <p class="total" id="mesa-total" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+<footer class="ancho">
+  <a href="https://github.com/nmunozcab">GitHub</a>
+  <a href="https://www.linkedin.com/in/nmunozcb">LinkedIn</a>
+  <a href="https://github.com/nmunozcab/portafolio">Código de esta página</a>
+</footer>
+<script src="demos.js"></script>
+</body>
+</html>
