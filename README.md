@@ -9,4 +9,4 @@ Cuatro demos interactivas de datos, automatización y control. **[Pruébalas aqu
 | [Radar de información](casos/radar-informacion.md) | ¿Qué vale la pena leer? |
 | [Mesa de agentes de IA](casos/mesa-agentes.md) | ¿Está listo para aprobarse? |
 
-Son simulaciones con datos ficticios, sin conexión a sistemas reales. El código está en [`index.html`](index.html) y [`demos.js`](demos.js).
+Son simulaciones con datos ficticios, sin conexión a sistemas reales. El código está en [`index.html`](index.html), [`demos.js`](demos.js) (cálculos), [`graficos.js`](graficos.js) (gráficos) y [`portada.js`](portada.js).
