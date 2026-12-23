@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Portafolio | Nicolás Muñoz Cabello</title>
-<meta name="description" content="Ocho proyectos interactivos de datos, automatización y control de procesos, con datos ficticios.">
+<meta name="description" content="Diez proyectos interactivos de datos, automatización y control de procesos, con datos ficticios.">
 <meta name="theme-color" content="#f5c542">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:url" content="https://nmunozcab.github.io/portafolio/">
 <meta property="og:title" content="Portafolio de Nicolás Muñoz Cabello">
-<meta property="og:description" content="Ocho proyectos interactivos de datos, automatización y control de procesos.">
+<meta property="og:description" content="Diez proyectos interactivos de datos, automatización y control de procesos.">
 <meta property="og:image" content="https://nmunozcab.github.io/portafolio/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -57,25 +57,27 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.telon{display:none}header .ancho>:not(.portada){animation:none}}
 </style>
-<link rel="stylesheet" href="proyectos.css?v=2">
+<link rel="stylesheet" href="proyectos.css?v=3">
 </head>
 <body>
 <div class="telon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <header><div class="ancho">
   <div class="marca"><img src="assets/logo.svg" alt=""><div><strong>Portafolio de Nicolás Muñoz Cabello</strong><span>Ingeniero de Datos y Contador Auditor</span></div></div>
   <canvas class="portada" aria-hidden="true"></canvas>
-  <h1>Ocho ideas que puedes probar</h1>
-  <p>Rompe un sistema, esconde un pago, pregúntale a los datos. Todo funciona aquí mismo, con datos ficticios.</p>
+  <h1>Diez ideas que puedes probar</h1>
+  <p>Rompe un sistema, esconde un pago, enséñale a una máquina. Todo funciona aquí mismo, con datos ficticios.</p>
 </div></header>
 <nav class="indice ancho" aria-label="Proyectos"><ol>
   <li><a href="#linaje">¿A quién afecta si esto falla?</a></li>
   <li><a href="#detector">¿Puedes esconder un pago raro?</a></li>
   <li><a href="#pregunta">¿Y si le preguntas a tus datos?</a></li>
   <li><a href="#atasco">¿Dónde se atasca el trabajo?</a></li>
+  <li><a href="#chat-preciso">¿Y si el chatbot no inventara?</a></li>
+  <li><a href="#maquina-aprende">¿Le enseñas algo a la máquina?</a></li>
   <li><a href="#automatizacion-auditorias">¿Encuentras los 4 cambios?</a></li>
   <li><a href="#gestion-comunidades">¿Quién pagó y quién falta?</a></li>
   <li><a href="#radar-informacion">¿Qué vale la pena leer hoy?</a></li>
-  <li><a href="#mesa-agentes">¿Tú lo aprobarías?</a></li>
+  <li><a href="#mesa-agentes">¿Y si la IA revisa primero?</a></li>
 </ol></nav>
 <main>
 <section class="obra noche" id="linaje" aria-labelledby="t-linaje"><div class="ancho">
@@ -116,6 +118,28 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <p class="ficha-tecnica">Simulación de colas y capacidad. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/simulador-atascos.md">Cómo funciona</a></p>
 </div></section>
 
+<section class="obra azul" id="chat-preciso" aria-labelledby="t-chat-preciso"><div class="ancho">
+  <div class="cabeza"><h2 id="t-chat-preciso">¿Y si el chatbot no inventara?</h2>
+  <p>Pregúntale por la guía. Responde con la frase exacta y te muestra de dónde salió. Si no está escrito, te lo dice.</p></div>
+  <div class="conversa"><div><div class="telefono"><div id="charla" role="log" aria-live="polite" tabindex="0" aria-label="Conversación"></div>
+  <form id="chatear"><label class="oculto" for="chat-frase">Tu pregunta</label><input type="text" id="chat-frase" placeholder="Escribe tu pregunta" maxlength="120" autocomplete="off" enterkeyhint="send"><button class="boton">Enviar</button></form></div>
+  <div class="sugerencias" id="chat-ideas"><button type="button">Perdí la boleta, ¿qué hago?</button><button type="button">¿Me pagan una cerveza?</button><button type="button">¿Puedo llevar a mi perro?</button></div></div>
+  <div class="papel"><h3>Guía de viajes y gastos</h3><p>Es editable: cambia un monto y vuelve a preguntar.</p><ol id="guia"></ol></div></div>
+  <p class="ficha-tecnica">Respuestas con cita. Buscador con reglas, sin IA generativa. Guía ficticia. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/chat-preciso.md">Cómo funciona</a></p>
+</div></section>
+
+<section class="obra noche" id="maquina-aprende" aria-labelledby="t-maquina-aprende"><div class="ancho">
+  <div class="cabeza"><h2 id="t-maquina-aprende">¿Le enseñas algo a la máquina?</h2>
+  <p>Dibuja con el dedo o el mouse. Conoce tres figuras. Si dibujas otra cosa, ponle nombre: la aprende con un solo ejemplo.</p></div>
+  <div class="escuela"><div class="pizarron"><canvas id="pizarra" role="img" aria-label="Pizarra para dibujar"></canvas></div>
+  <div><div class="ve"><canvas id="vista" width="160" height="160" aria-hidden="true"></canvas><p>Así ve tu dibujo: 256 cuadritos.</p></div>
+  <p class="dice" id="aprende-dice" aria-live="polite"></p>
+  <div id="conocidos"></div>
+  <form id="ensenar"><label class="oculto" for="nombre-dibujo">Nombre de tu dibujo</label><input type="text" id="nombre-dibujo" placeholder="Otra cosa: ¿qué es?" maxlength="18" autocomplete="off"><button class="boton">Enseñar</button></form>
+  <div class="fila"><button type="button" class="boton suave" id="borrar">Borrar dibujo</button><button type="button" class="boton suave" id="olvidar">Olvidar todo</button></div></div></div>
+  <p class="ficha-tecnica">Aprendizaje por ejemplos. Tus dibujos no salen de este navegador. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/maquina-aprende.md">Cómo funciona</a></p>
+</div></section>
+
 <section class="obra clara" id="automatizacion-auditorias" aria-labelledby="t-automatizacion-auditorias"><div class="ancho">
   <div class="cabeza"><h2 id="t-automatizacion-auditorias">¿Encuentras los 4 cambios?</h2>
   <p>Es la misma planilla en dos fechas. Alguien cambió cuatro datos. Búscalos a ojo y después deja que lo haga la máquina.</p></div>
@@ -146,12 +170,14 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
 </div></section>
 
 <section class="obra amarilla" id="mesa-agentes" aria-labelledby="t-mesa-agentes"><div class="ancho">
-  <div class="cabeza"><h2 id="t-mesa-agentes">¿Tú lo aprobarías?</h2>
-  <p>Unos asistentes de IA prepararon cinco trabajos. Algunos traen un error. Decide y después mira qué encontró la revisión.</p></div>
+  <div class="cabeza"><h2 id="t-mesa-agentes">¿Y si la IA revisa primero?</h2>
+  <p>Llegan 12 trabajos. La IA los controla uno por uno, anota lo que no calza y a ti te deja solo lo que necesita una decisión.</p></div>
+  <dl class="cifras"><div><dt>Revisados</dt><dd id="mesa-revisados"></dd></div><div><dt>Sin observaciones</dt><dd id="mesa-listos"></dd></div><div><dt>Para ti</dt><dd id="mesa-para"></dd></div></dl>
   <div class="mesa"><article class="hoja" id="hoja"></article>
-  <div><div id="avance" role="img"></div><p class="dice" id="mesa-dice" aria-live="polite"></p>
-  <div class="fila"><button type="button" class="boton" id="aprobar">Aprobar</button><button type="button" class="boton suave" id="devolver">Devolver</button><button type="button" class="boton" id="siguiente" hidden>Siguiente</button></div></div></div>
-  <p class="ficha-tecnica">Mesa de agentes: control humano. Simulación, sin IA conectada. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/mesa-agentes.md">Cómo funciona</a></p>
+  <div><div id="avance" aria-hidden="true"></div><p class="dice" id="mesa-dice" aria-live="polite"></p>
+  <div class="fila"><button type="button" class="boton" id="devolver" hidden>Devolver</button><button type="button" class="boton suave" id="aprobar" hidden>Aprobar igual</button><button type="button" class="boton suave" id="mesa-otra">Otra tanda</button></div>
+  <strong class="titulo-notas">Observaciones de la IA</strong><ul id="observaciones"></ul></div></div>
+  <p class="ficha-tecnica">Revisión automática con decisión humana. En esta demo, reglas de cálculo hacen el papel de la IA. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/mesa-agentes.md">Cómo funciona</a></p>
 </div></section>
 
 </main>
@@ -165,6 +191,8 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
 <script src="detector.js?v=1"></script>
 <script src="pregunta.js?v=1"></script>
 <script src="cola.js?v=1"></script>
+<script src="chat.js?v=1"></script>
+<script src="aprende.js?v=1"></script>
 <script src="cambios.js?v=1"></script>
 <script src="edificio.js?v=1"></script>
 <script src="radar.js?v=1"></script>

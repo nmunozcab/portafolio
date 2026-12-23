@@ -105,7 +105,7 @@
 @media(max-width:359px){.mapa{margin-inline:-14px}.mapa .parte{font-size:.7rem}.mapa .gente{width:76px;font-size:.7rem}}
 
 /* Encuentra los cambios */
-.cortes{display:grid;gap:22px}
+.cortes{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
 .cortes h3,.hoja h3{margin:0 0 8px;font-size:1.125rem}
 .corte{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#c3cbe4;border:2px solid var(--tinta);font-variant-numeric:tabular-nums}
 .obra .corte>*{display:grid;place-items:center;min-height:46px;padding:0;border:0;background:#fff;font-size:clamp(.9rem,.7rem + .8vw,1.3rem);font-weight:500}
@@ -122,7 +122,7 @@
 #cambios-dice{margin-top:20px}
 
 /* Edificio */
-.barrio{display:grid;gap:20px}
+.barrio{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .lado{display:contents}
 .lado .cartola{order:-1}
 .barrio .cifras,.barrio .fila{margin:0}
@@ -144,7 +144,7 @@
 #mensaje{font-size:1.35rem;font-weight:650;line-height:1.25;margin-block:4px 10px}
 
 /* Radar */
-.sala{display:grid;gap:24px}
+.sala{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
 #g-radar{aspect-ratio:1;max-width:560px;margin:auto;cursor:pointer}
 #gustos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 #gustos button{min-height:44px;padding:0 14px;border:1.5px solid #8199ec;background:none;cursor:pointer;font-weight:600}
@@ -156,30 +156,39 @@
 #lecturas b{font-size:1.125rem}
 #lecturas span{color:var(--suave);margin-top:2px}
 
-/* Mesa */
-.mesa{display:grid;gap:26px}
-#avance{display:flex;gap:6px;margin-bottom:16px}
-#avance i{width:30px;height:30px;border:2px solid var(--suelo)}
+/* Mesa: la IA revisa primero */
+.mesa{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+#avance{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+#avance i{width:22px;height:22px;border:2px solid var(--suelo)}
 #avance .va{background:#fff}
 #avance .bien{background:var(--suelo)}
-#avance .mal{background:repeating-linear-gradient(45deg,var(--suelo) 0 3px,#0000 3px 8px)}
-.hoja{position:relative;background:#fff;color:var(--tinta);padding:24px 22px;min-height:460px;box-shadow:9px 9px 0 -1px #fbe7ae,10px 10px 0 1px var(--suelo)}
-.obra .hoja h3{font-size:clamp(1.4rem,1.2rem + 1vw,2rem);line-height:1.1;letter-spacing:-.025em;margin-bottom:14px}
+#avance .mal{background:#fff;box-shadow:inset 0 0 0 4px #c8341f;border-color:#c8341f}
+#avance .fin{opacity:.45}
+.hoja{position:relative;background:#fff;color:var(--tinta);padding:22px;min-height:390px;box-shadow:9px 9px 0 -1px #fbe7ae,10px 10px 0 1px var(--suelo)}
+.hoja small{color:var(--gris);font-size:.875rem}
+.obra .hoja h3{margin:0 0 14px;font-size:clamp(1.4rem,1.2rem + 1vw,2rem);line-height:1.1;letter-spacing:-.025em}
 .hoja dl{margin:0}
-.hoja dl div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-top:1px solid var(--linea)}
+.hoja dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 34px 10px 10px;border-top:1px solid var(--linea);position:relative}
 .hoja dt{color:var(--gris)}
 .hoja dd{margin:0;text-align:right;font-weight:600}
-.hoja ul{list-style:none;margin:14px 0 0;padding:0}
-.hoja li{padding:9px 12px;background:#e6ebfa;margin-top:6px;animation:subir .4s backwards}
-.hoja li+li{animation-delay:.15s}
-.hoja li.mal{background:var(--acento)}
-.hoja li b,.hoja li span{display:block;line-height:1.35}
-.hoja li b{font-size:.875rem}
-.hoja .timbre{display:block;width:max-content;margin:18px 0 0 auto;padding:4px 14px;border:3px solid #2a45ad;color:#2a45ad;font-size:1.35rem;rotate:-5deg;animation:timbrar .3s}
-@keyframes timbrar{from{scale:2.2;opacity:0}}
-.hoja.entra{animation:repartir .4s cubic-bezier(.2,.8,.2,1)}
-@keyframes repartir{from{translate:60px 0;rotate:3deg;opacity:0}}
+.hoja .ok{background:#e6ebfa}
+.hoja .ok::after,.hoja .ojo::after{position:absolute;right:10px;top:10px;font-weight:700}
+.hoja .ok::after{content:"✓";color:#2a45ad}
+.hoja .ojo{background:#fbe0db}
+.hoja .ojo::after{content:"!";color:#a82412;right:14px}
+.hoja .nota{padding:8px 10px;background:#a82412;color:#fff;font-weight:600;line-height:1.35;animation:citar .35s}
+.hoja .timbre{display:block;width:max-content;margin:18px 0 0 auto;padding:4px 14px;border:3px solid #2a45ad;color:#2a45ad;font-size:1.2rem;rotate:-4deg;animation:timbrar .2s}
+@keyframes timbrar{from{scale:1.7;opacity:0}}
+.hoja.entra h3,.hoja.entra dl{animation:repartir .18s}
+@keyframes repartir{from{translate:30px 0;opacity:0}}
 .hoja.final{display:grid;align-content:center}
+#mesa-dice{min-height:3.9em}
+.titulo-notas{display:block;margin-top:26px}
+#observaciones{list-style:none;margin:8px 0 0;padding:0;min-height:216px}
+#observaciones li{position:relative;padding:9px 0 9px 14px;border-top:1px solid rgb(20 32 74/.3);animation:subir .3s}
+#observaciones b,#observaciones span{display:block;line-height:1.35}
+#observaciones em{font-style:normal;font-weight:700;font-size:.94rem}
+#observaciones .va{background:#fff}
 .amarilla .boton{background:var(--suelo);color:#fff!important}
 .amarilla .boton:hover{background:var(--tinta)}
 .amarilla .boton.suave{background:none;color:var(--suelo)!important}
@@ -196,3 +205,58 @@
   #ventanas button{height:78px}
 }
 @media(prefers-reduced-motion:reduce){.obra *{animation:none!important;transition:none!important}}
+
+/* Chatbot que no inventa */
+.conversa{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.telefono{display:flex;flex-direction:column;height:480px;background:var(--claro);color:var(--tinta)}
+#charla{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:auto;display:flex;flex-direction:column;gap:10px;padding:18px 16px}
+#charla p{max-width:84%;padding:10px 14px;line-height:1.4;overflow-wrap:anywhere;animation:subir .3s}
+#charla p:first-child{margin-top:auto}
+#charla .bot{align-self:start;background:#fff;box-shadow:inset 0 0 0 1px #c3cbe4}
+#charla .tu{align-self:end;background:var(--suelo);color:#fff}
+#charla .no{align-self:start;background:var(--acento)}
+#charla .piensa{color:var(--gris)}
+#chatear,#ensenar{display:flex;border:2px solid currentColor}
+#chatear{border-width:2px 0 0;background:#fff}
+#chatear input,#ensenar input{flex:1;min-width:0;border:0;background:none;padding:0 14px;min-height:54px;font-size:1rem!important}
+#chatear input:focus-visible,#ensenar input:focus-visible{outline-offset:-3px;outline-color:#3654c4}
+#chatear .boton{background:var(--tinta);color:#fff!important;min-height:54px}
+#chat-ideas button{border-color:#8199ec}
+#chat-ideas button:hover{background:var(--acento);color:var(--suelo)}
+.papel h3{margin:0 0 4px;font-size:1.125rem}
+.papel>p{color:var(--suave);margin-bottom:12px}
+#guia{position:relative;height:300px;overflow-y:auto;margin:0;padding:0 14px 0 0;list-style:none;counter-reset:p;scrollbar-color:#8199ec #0000}
+#guia li{counter-increment:p;position:relative;padding:11px 12px 11px 44px;border-top:1px solid #42559c}
+#guia li::before{content:counter(p);position:absolute;left:12px;top:11px;font-weight:700}
+#guia b,#guia span{display:block;line-height:1.4}
+#guia b{font-size:.94rem;color:var(--suave)}
+#guia span{cursor:text}
+#guia .cita{background:var(--acento);color:var(--suelo);animation:citar .6s}
+#guia .cita b{color:inherit}
+#guia .cita span:focus-visible{outline-color:var(--suelo)}
+@keyframes citar{from{background:#fff;translate:-10px 0}}
+
+/* Máquina que aprende */
+.escuela{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.pizarron{position:relative;max-width:480px;width:100%;margin:auto}
+#pizarra{aspect-ratio:1;background:#1b2a63;touch-action:none;cursor:crosshair}
+.ve{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.obra #vista{width:104px;height:104px;flex:none}
+#conocidos{display:grid;gap:8px;margin:18px 0}
+#conocidos button{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:0 14px;border:0;background:#22326f;font-weight:650;cursor:pointer;overflow:hidden;text-align:left}
+#conocidos button:hover{box-shadow:inset 0 0 0 2px #fff}
+#conocidos i{position:absolute;inset:0;background:#3f55a8;transform-origin:left;scale:0 1;transition:scale .15s}
+#conocidos span,#conocidos small{position:relative;overflow-wrap:anywhere}
+#conocidos small{font-size:.875rem;font-weight:400;flex:none}
+#conocidos .gana{color:var(--suelo)}
+#conocidos .gana i{background:var(--acento)}
+#conocidos .gana{background:#d5dcf3}
+#ensenar .boton{min-height:54px}
+#ensenar input::placeholder{color:#a9b6e0;opacity:1}
+@media(min-width:920px){
+  .conversa{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:end}
+  #guia{height:440px}
+  .escuela{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+  .pizarron{max-width:560px}
+}
+@media(min-width:1040px){.indice ol{grid-template-columns:repeat(5,1fr)}}

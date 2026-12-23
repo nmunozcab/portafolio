@@ -16,14 +16,14 @@ Separar los roles de coordinación, implementación, revisión y pruebas. Regist
 
 ## Ejemplo reproducible
 
-Cinco trabajos ficticios. Tres traen un problema: una suma que no cuadra, una cuenta bancaria cambiada por correo y un borrado sin respaldo.
+Una tanda de 12 trabajos ficticios, tres con un problema puesto al azar: una suma que no cuadra, una factura mayor que la orden, una cuenta sin confirmar, un saldo distinto, un borrado sin respaldo o boletas que faltan.
 
-**Resultado esperado:** la persona decide primero y después ve qué encontraron la revisión y la prueba. La aprobación siempre es humana.
+**Resultado esperado:** la revisión recorre los 12, deja pasar nueve y anota el motivo en los otros tres. La persona decide solo sobre esos.
 
 [Probar la demo](https://nmunozcab.github.io/portafolio/#mesa-agentes) · [Ver el código](../mesa.js)
 
 ## Alcance y confidencialidad
 
-Flujo de estados demostrativo, sin llamadas a modelos o ejecución de agentes reales.
+En la demo, reglas de cálculo hacen el papel de la IA: no hay llamadas a modelos ni agentes reales.
 
 [Volver al portafolio](../README.md)
