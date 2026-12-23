@@ -269,3 +269,8 @@
 }
 @media(min-width:1040px){.indice ol{grid-template-columns:repeat(5,1fr)}}
 @media(max-width:359px){.etapas li{gap:4px}.etapas span{font-size:.8125rem;white-space:nowrap}.mas-menos output{width:32px}}
+/* Vuelta a la página de presentación */
+.volver{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 18px;background:var(--suelo);color:#fff;font-weight:650;text-decoration:none}
+.volver:hover{background:var(--tinta)}
+.volver:focus-visible{outline-color:var(--suelo)}
+header .ancho>.volver{pointer-events:auto}
