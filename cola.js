@@ -3,12 +3,16 @@
   const { quieto, azar, lienzo } = Base;
   const ancha = matchMedia("(min-width: 920px)");
   const LLEGA = 6, TOTAL = 8, RITMO = 9; // minutos entre solicitudes, personas disponibles, minutos simulados por segundo
-  const ETAPAS = [["Ingreso", 5, 1], ["Revisión", 16, 1], ["Aprobación", 9, 2], ["Pago", 5, 1]].map(([nombre, dura, gente]) => ({ nombre, dura, gente, cola: [], en: [] }));
+  const ETAPAS = [["Ingreso", 5, 1], ["Revisión", 16, 1], ["Aprobación", 9, 2], ["Pago", 5, 1]].map(([nombre, dura, gente]) => ({ nombre, dura, gente, cola: [], en: [], uso: [] }));
   const r = azar(5), lista = document.querySelector(".etapas"), tela = document.querySelector("#g-cola"), dice = document.querySelector("#cola-dice"), libres = document.querySelector("#libres"), auto = document.querySelector("#automatizar"), tiempo = document.querySelector("#espera"), hechas = document.querySelector("#hechas");
   let reloj = 0, proxima = 0, cuantas = 0, salen = [], W, H, l;
   // Con automatización, 7 de cada 10 revisiones son simples y toman un minuto
   const duracion = (e) => (e === ETAPAS[1] && auto.checked ? 0.7 * 1 + 0.3 * e.dura : e.dura);
   const cadaHora = (e) => (e.gente * 60) / duracion(e);
+
+  // Personas que podrían irse sin que se junte trabajo
+  const sobran = (e) => (e.cola.length ? 0 : Math.max(0, e.gente - Math.ceil((60 / LLEGA / 60) * duracion(e))));
+  const datos = () => ETAPAS.forEach((e) => { const s = sobran(e), t = `${Math.floor(cadaHora(e))} por hora${s ? `, ${s === 1 ? "sobra 1" : `sobran ${s}`}` : ""}`; if (e.dato.textContent !== t) e.dato.textContent = t; });
 
   ETAPAS.forEach((e) => {
     const li = document.createElement("li");
@@ -19,11 +23,13 @@
   });
   const actualizar = () => {
     const usadas = ETAPAS.reduce((s, e) => s + e.gente, 0), quedan = TOTAL - usadas, entra = 60 / LLEGA;
-    ETAPAS.forEach((e) => { e.sale.textContent = e.gente; e.menos.disabled = e.gente < 2; e.mas.disabled = quedan < 1; e.dato.textContent = `Hasta ${Math.floor(cadaHora(e))} por hora`; });
+    ETAPAS.forEach((e) => { e.sale.textContent = e.gente; e.menos.disabled = e.gente < 2; e.mas.disabled = quedan < 1; });
     libres.textContent = quedan;
+    datos();
     const lenta = [...ETAPAS].sort((a, b) => cadaHora(a) - cadaHora(b))[0], atasco = cadaHora(lenta) < entra;
     ETAPAS.forEach((e) => e.li.classList.toggle("atasco", atasco && e === lenta));
-    dice.textContent = atasco ? `El atasco está en ${lenta.nombre}: llegan ${entra} por hora y alcanza para ${Math.floor(cadaHora(lenta))}.` : `Ahora fluye: llegan ${entra} por hora y todas las etapas dan abasto.`;
+    const demas = ETAPAS.find((e) => e !== lenta && sobran(e));
+    dice.textContent = atasco ? `El atasco está en ${lenta.nombre}: llegan ${entra} por hora y alcanza para ${Math.floor(cadaHora(lenta))}.${demas ? ` En ${demas.nombre} ${sobran(demas) === 1 ? "sobra 1 persona" : `sobran ${sobran(demas)} personas`}: llévalas donde se junta el trabajo.`.replace("persona: llévalas", "persona: llévala") : ""}` : `Ahora fluye: llegan ${entra} por hora y todas las etapas dan abasto.`;
   };
   auto.addEventListener("change", actualizar);
   document.querySelector("#reiniciar").addEventListener("click", () => { [1, 1, 2, 1].forEach((g, i) => { ETAPAS[i].gente = g; ETAPAS[i].cola = []; ETAPAS[i].en = []; }); auto.checked = false; salen = []; cuantas = 0; actualizar(); precalentar(); });
@@ -39,6 +45,10 @@
       });
       while (e.en.length < e.gente && e.cola.length) {
         const s = e.cola.shift(), simple = e === ETAPAS[1] && auto.checked && r() < 0.7;
+        // Toma el trabajo quien lleva más rato sin hacer nada
+        const libre = Array.from({ length: e.gente }, (_, p) => p).filter((p) => !e.en.some((x) => x.p === p));
+        if (!libre.length) { e.cola.unshift(s); break; }
+        s.p = libre.sort((a, b) => (e.uso[a] ?? -1) - (e.uso[b] ?? -1))[0]; e.uso[s.p] = reloj;
         s.ini = reloj; s.fin = reloj + (simple ? 1 : e.dura * (0.7 + r() * 0.6)); e.en.push(s);
       }
     });
@@ -50,15 +60,15 @@
 
   lienzo(tela, (w, h) => { W = w; H = h; l = w < 600 ? 10 : 15; }, (g, w, h, t, dt) => {
     if (dt) avanzar((dt / 1000) * RITMO * (quieto.matches ? 0.4 : 1));
-    tiempo.textContent = horas(demora()); hechas.textContent = cuantas;
+    tiempo.textContent = horas(demora()); datos(); hechas.textContent = cuantas;
     const alto = h / 4, desde = ancha.matches ? 12 : 62, // en pantallas angostas, la cola va debajo de su etapa
       ir = (s, x, y) => { if (s.y === null) { s.y = y; } const k = quieto.matches ? 1 : 1 - 0.86 ** (dt / 16.7); s.x += (x - s.x) * k; s.y += (y - s.y) * k; };
     const puesto = l * 2.1, filas = Math.max(2, Math.floor((alto - desde - 8) / (l + 3)));
     ETAPAS.forEach((e, i) => {
       const y0 = i * alto + desde, atasco = e.li.classList.contains("atasco");
-      for (let k = 0; k < Math.max(e.gente, e.en.length); k++) { // cada puesto es una persona trabajando
-        const c = k % 3, f = Math.floor(k / 3), x = c * (puesto + 6), y = y0 + f * (puesto + 6), s = e.en[k];
-        g.strokeStyle = "#14204a"; g.lineWidth = 2; g.strokeRect(x + 1, y + 1, puesto - 2, puesto - 2);
+      for (let k = 0; k < Math.max(e.gente, ...e.en.map((x) => x.p + 1)); k++) { // cada puesto es una persona trabajando
+        const c = k % 3, f = Math.floor(k / 3), x = c * (puesto + 6), y = y0 + f * (puesto + 6), s = e.en.find((x) => x.p === k);
+        g.strokeStyle = "#14204a"; g.lineWidth = 2; g.globalAlpha = s ? 1 : 0.5; g.setLineDash(s ? [] : [4, 4]); g.strokeRect(x + 1, y + 1, puesto - 2, puesto - 2); g.setLineDash([]); g.globalAlpha = 1;
         if (s) { const p = Math.min(1, (reloj - s.ini) / (s.fin - s.ini)); g.fillStyle = "#14204a"; g.globalAlpha = 0.25; g.fillRect(x + 2, y + (puesto - 2) * (1 - p) + 1, puesto - 4, (puesto - 4) * p); g.globalAlpha = 1; ir(s, x + (puesto - l) / 2, y + (puesto - l) / 2); g.fillRect(s.x, s.y, l, l); }
       }
       const x1 = puesto * 3 + 28, caben = Math.floor((w - x1 - 44) / (l + 3)) * filas;

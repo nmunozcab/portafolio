@@ -8,7 +8,7 @@ Cuando el trabajo se acumula, se suele sumar gente donde se nota el problema y n
 
 ## Solución y enfoque
 
-Las solicitudes llegan en promedio cada 6 minutos y pasan por cuatro etapas con duración variable. La capacidad de cada etapa es personas × 60 ÷ minutos. El atasco está en la de menor capacidad, si no alcanza para lo que llega.
+Las solicitudes llegan en promedio cada 6 minutos y pasan por cuatro etapas con duración variable. La capacidad de cada etapa es personas × 60 ÷ minutos. Cada solicitud la toma quien lleva más rato libre, y se avisa si en una etapa sobra gente. El atasco está en la de menor capacidad, si no alcanza para lo que llega.
 
 **Tecnologías y capacidades:** Simulación de eventos · teoría de colas · mejora de procesos.
 
