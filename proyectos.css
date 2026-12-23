@@ -1,0 +1,107 @@
+/* Proyectos: cada uno ocupa su propio espacio y color */
+.indice{padding-block:36px 44px}
+.indice ol{margin:0;padding:0;list-style:none;display:grid}
+.indice a{display:block;padding:13px 0;border-top:1px solid #34437c;color:#fff;font-weight:600;text-decoration:none}
+.indice a:hover{color:var(--acento)}
+.obra{padding-block:64px 72px;scroll-margin-top:0;overflow:clip}
+.obra .ancho{max-width:1240px}
+.obra h2{font-size:clamp(2.1rem,1.4rem + 3.2vw,4rem);line-height:1;letter-spacing:-.04em}
+.obra .cabeza{display:grid;gap:16px;margin-bottom:28px}
+.obra .cabeza p{max-width:48ch;text-wrap:pretty}
+.noche{background:var(--tinta);color:#fff}
+.azul{background:var(--suelo);color:#fff}
+.clara{background:var(--claro);color:var(--tinta)}
+.clara a{color:#2a45ad}
+.clara :focus-visible,.amarilla :focus-visible{outline-color:var(--suelo)}
+.amarilla{background:var(--acento);color:var(--suelo)}
+.amarilla a{color:inherit}
+.obra canvas{display:block;width:100%}
+.obra button,.obra input[type=text]{font:inherit;color:inherit;border-radius:0}
+.boton{min-height:48px;padding:0 18px;border:0;background:#fff;color:var(--suelo)!important;font-weight:650!important;cursor:pointer}
+.boton:hover{background:var(--acento)}
+.boton.suave{background:none;color:inherit!important;box-shadow:inset 0 0 0 1.5px currentColor}
+.dice{font-size:clamp(1.2rem,1rem + .9vw,1.65rem);line-height:1.25;font-weight:650;letter-spacing:-.015em;text-wrap:pretty}
+.fila{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.ficha-tecnica{margin-top:28px!important;font-size:.94rem;opacity:.86}
+
+.mapa{position:relative;height:620px;margin-block:8px 20px}
+.mapa canvas{position:absolute;inset:0;height:100%}
+.mapa .parte,.mapa .gente{position:absolute;translate:-50% -50%;text-align:center;line-height:1.15}
+.mapa .parte{width:min(82px,calc(25% - 3px));min-height:48px;padding:4px 1px;border:0;background:#fff;color:var(--suelo);font-size:.75rem;font-weight:650;cursor:pointer;transition:background-color .2s,scale .2s,outline-offset .2s}
+.mapa .parte:hover{scale:1.06}
+.mapa .tocada{background:var(--acento)}
+.mapa .falla{background:var(--suelo);color:var(--acento);box-shadow:0 0 0 3px var(--acento);text-decoration:line-through;animation:temblar .4s}
+@keyframes temblar{20%,60%{translate:-54% -50%}40%,80%{translate:-46% -50%}}
+.mapa .gente{width:min(84px,25%);font-size:.78rem;font-weight:600;transition:color .2s}
+.mapa .gente b{display:block}
+.mapa .gente.tocada{background:none;color:var(--acento)}
+#linaje-dice,#pago-dice,#cola-dice{min-height:5em}
+
+#mapa-pagos{height:400px;cursor:grab;touch-action:pan-y}
+#mapa-pagos:active{cursor:grabbing}
+.palancas{display:grid;gap:4px 40px;margin-block:14px 18px}
+.palancas label{display:flex;justify-content:space-between;font-weight:600}
+.obra input[type=range]{accent-color:var(--acento)}
+#pago-dice[data-estado=visto]{color:var(--acento)}
+
+#preguntar{display:flex;flex-wrap:wrap;border:2px solid var(--tinta);background:#fff}
+#preguntar:focus-within{outline:3px solid #3654c4}
+#preguntar input{flex:1 1 100%;min-width:0;border:0;background:none;padding:0 14px;min-height:60px;font-size:1.125rem;outline:0}
+#preguntar .boton{background:var(--tinta);color:#fff!important;min-height:56px;width:100%}
+.sugerencias{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sugerencias button{min-height:44px;padding:0 12px;border:1.5px solid #8f99bb;background:none;font-size:.94rem;cursor:pointer}
+.sugerencias button:hover{background:#fff;border-color:var(--tinta)}
+.resuelto{display:grid;gap:20px;margin-top:28px}
+#consulta-sql{margin:0;min-height:10.5em;padding:16px;background:var(--tinta);color:#c9d2f0;font:400 .875rem/1.6 "JetBrains Mono",ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#consulta-sql b{color:var(--acento);font-weight:600}
+#g-pregunta{height:320px;margin-top:16px}
+#respuesta{min-height:2.5em}
+
+.cifras{display:flex;flex-wrap:wrap;gap:8px 48px;margin:0 0 20px}
+.cifras dt{font-size:.94rem}
+.cifras dd{margin:0;font-size:clamp(1.9rem,1.4rem + 1.8vw,3rem);line-height:1.05;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.taller{position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
+.etapas{margin:0;padding:0;list-style:none;display:grid;grid-template-rows:repeat(4,136px)}
+.etapas li{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-top:1px solid rgb(20 32 74/.25);padding:8px 0}
+.etapas li:first-child{border:0}
+.etapas b,.etapas span{display:block;line-height:1.25}
+.etapas span{font-size:.94rem}
+.etapas .atasco b{background:var(--suelo);color:#fff;width:max-content;padding:2px 8px;margin-left:-8px}
+.mas-menos{display:flex;align-items:center;font-weight:700;flex:none}
+.mas-menos button{width:44px;height:44px;border:2px solid var(--suelo);background:none;font-size:1.25rem;line-height:1;cursor:pointer}
+.mas-menos button:hover:not(:disabled){background:var(--suelo);color:#fff}
+.mas-menos button:disabled{opacity:.3;cursor:not-allowed}
+.mas-menos output{width:40px;text-align:center;font-size:1.25rem}
+#g-cola{position:absolute;inset:0;height:544px;pointer-events:none}
+.amarilla .linea input{accent-color:var(--suelo)}
+#cola-dice{margin-top:18px}
+.demo,.grafico,select,.estado.ojo{border-radius:0!important}
+.mas-ideas{padding-top:72px}
+
+@media(min-width:720px){
+  .mapa{height:560px}
+  #preguntar{flex-wrap:nowrap}
+  #preguntar input{flex:1}
+  #preguntar .boton{width:auto}
+  .mapa .parte{width:150px;min-height:54px;font-size:1rem}
+  .mapa .gente b{display:inline}
+  .mapa .gente{width:auto;white-space:nowrap;font-size:1.0625rem}
+  .indice ol{grid-template-columns:repeat(4,1fr);gap:0 28px}
+  .palancas{grid-template-columns:1fr 1fr}
+  #mapa-pagos{height:480px}
+}
+@media(min-width:920px){
+  .obra{padding-block:104px 112px}
+  .obra .cabeza{grid-template-columns:7fr 5fr;gap:64px;align-items:end;margin-bottom:44px}
+  #linaje-dice,#pago-dice,#cola-dice{min-height:2.6em}
+  .resuelto{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px}
+  .taller{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px}
+  .etapas{grid-template-rows:repeat(4,1fr)}
+  .etapas li{align-items:center}
+  #consulta-sql{align-self:start}
+  #g-pregunta{height:380px}
+  #g-cola{position:static;height:440px}
+}
+@media(prefers-reduced-motion:reduce){.mapa *{animation:none!important;transition:none!important}}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:359px){.mapa{margin-inline:-14px}.mapa .parte{font-size:.7rem}.mapa .gente{width:76px;font-size:.7rem}}

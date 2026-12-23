@@ -1,4 +1,4 @@
-// Portada: miles de cubos sueltos que arman en 3D las cuatro ideas: revisar, conciliar, filtrar y aprobar.
+// Portada: miles de cubos sueltos que arman en 3D las ideas del portafolio.
 // Al tocarla pasa al siguiente. Con "reducir movimiento" se ve quieta.
 (() => {
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
@@ -9,8 +9,10 @@
   const trazo = (c, d, ancho) => { c.lineWidth = ancho; c.stroke(new Path2D(d)); };
   const punto = (c, x, y, r) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
 
-  // Las cuatro ideas del portafolio: parte azul y parte blanca, en un cuadro de 100 x 100
+  // Las ideas del portafolio: parte azul y parte blanca, en un cuadro de 100 x 100
   const FIGURAS = [
+    [(c) => { c.lineWidth = 5; [[14, 20, 50, 34], [14, 78, 50, 34], [14, 78, 50, 76], [50, 34, 86, 16], [50, 34, 86, 52], [50, 76, 86, 86]].forEach(([a, b, d, e]) => { c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); c.stroke(); }); [[14, 20], [14, 78], [50, 76], [86, 86]].forEach(([x, y]) => c.fillRect(x - 10, y - 10, 20, 20)); }, (c) => [[50, 34], [86, 16], [86, 52]].forEach(([x, y]) => c.fillRect(x - 11, y - 11, 22, 22))], // una falla que avanza
+    [(c) => { c.lineWidth = 8; c.stroke(new Path2D("M8 12H92V70H46L26 90V70H8Z")); }, (c) => [[26, 44, 14], [44, 34, 24], [62, 24, 34]].forEach(([x, y, h]) => c.fillRect(x, y, 13, h))], // pregunta que se vuelve gráfico
     [(c) => [[12, 40], [34, 30], [56, 22], [78, 32]].forEach(([y, w]) => c.fillRect(4, y, w, 11)), (c) => trazo(c, "M36 54L54 80L95 16", 14)], // registros revisados
     [(c) => { c.lineWidth = 11; c.beginPath(); c.arc(50, 50, 42, 0, 7); c.stroke(); }, (c) => { trazo(c, "M66 36C62 24 36 24 36 38C36 52 66 47 66 62C66 77 38 77 34 64", 9); trazo(c, "M50 17V83", 7); }], // pago
     [(c) => c.fill(new Path2D("M6 34H94L60 66V94H40V66Z")), (c) => [[22, 18, 8], [44, 10, 7], [62, 20, 8], [82, 11, 7]].forEach(([x, y, r]) => punto(c, x, y, r))], // filtro
@@ -219,6 +221,6 @@
   // Una vuelta de presentación y vuelve a la primera; después, manda quien toca
   let n = 0;
   const ver = (k) => { n = k % FIGURAS.length; portada.mostrar(n); };
-  const guion = quieto.matches ? [] : [1, 2, 3, 4].map((k) => setTimeout(ver, 800 + k * 3200, k));
+  const guion = quieto.matches ? [] : [1, 2, 3, 4, 5, 6].map((k) => setTimeout(ver, 800 + k * 3200, k));
   lienzo.addEventListener("click", () => { guion.forEach(clearTimeout); ver(n + 1); });
 })();

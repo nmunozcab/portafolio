@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Portafolio | Nicolás Muñoz Cabello</title>
-<meta name="description" content="Cuatro demos interactivas de datos, automatización y control de procesos, con datos ficticios.">
+<meta name="description" content="Ocho proyectos interactivos de datos, automatización y control de procesos, con datos ficticios.">
 <meta name="theme-color" content="#f5c542">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:url" content="https://nmunozcab.github.io/portafolio/">
 <meta property="og:title" content="Portafolio de Nicolás Muñoz Cabello">
-<meta property="og:description" content="Cuatro demos interactivas de datos, automatización y control de procesos.">
+<meta property="og:description" content="Ocho proyectos interactivos de datos, automatización y control de procesos.">
 <meta property="og:image" content="https://nmunozcab.github.io/portafolio/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 :root{--suelo:#14204a;--tinta:#0c1432;--acento:#f5c542;--claro:#f4f6fb;--suave:#c9d2f0;--gris:#4d5678;--linea:#d3d9ea}
 *{box-sizing:border-box}
@@ -91,16 +91,66 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.telon{display:none}header .ancho>:not(.portada){animation:none}}
 </style>
+<link rel="stylesheet" href="proyectos.css?v=1">
 </head>
 <body>
 <div class="telon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <header><div class="ancho">
   <div class="marca"><img src="assets/logo.svg" alt=""><div><strong>Portafolio de Nicolás Muñoz Cabello</strong><span>Ingeniero de Datos y Contador Auditor</span></div></div>
   <canvas class="portada" aria-hidden="true"></canvas>
-  <h1>Cuatro ideas que puedes probar</h1>
-  <p>Cambia un valor y mira cómo se reordena el gráfico. Son simulaciones con datos ficticios.</p>
+  <h1>Ocho ideas que puedes probar</h1>
+  <p>Rompe un sistema, esconde un pago, pregúntale a los datos. Todo funciona aquí mismo, con datos ficticios.</p>
 </div></header>
-<main class="ancho">
+<nav class="indice ancho" aria-label="Proyectos"><ol>
+  <li><a href="#linaje">¿A quién afecta si esto falla?</a></li>
+  <li><a href="#detector">¿Puedes esconder un pago raro?</a></li>
+  <li><a href="#pregunta">¿Y si le preguntas a tus datos?</a></li>
+  <li><a href="#atasco">¿Dónde se atasca el trabajo?</a></li>
+  <li><a href="#automatizacion-auditorias">¿Qué cambió desde la última revisión?</a></li>
+  <li><a href="#gestion-comunidades">¿Quién pagó y quién falta?</a></li>
+  <li><a href="#radar-informacion">¿Qué vale la pena leer?</a></li>
+  <li><a href="#mesa-agentes">¿Qué está listo para aprobar?</a></li>
+</ol></nav>
+<main>
+<section class="obra noche" id="linaje" aria-labelledby="t-linaje"><div class="ancho">
+  <div class="cabeza"><h2 id="t-linaje">¿A quién afecta si esto falla?</h2>
+  <p>Toca cualquier parte para hacerla fallar. El mapa sigue el camino de los datos hasta llegar a las personas. Cada cuadro es una.</p></div>
+  <div class="mapa"><canvas aria-hidden="true"></canvas></div>
+  <p class="dice" id="linaje-dice" aria-live="polite"></p>
+  <div class="fila"><button type="button" class="boton" id="critico">Buscar lo más delicado</button><button type="button" class="boton suave" id="reparar">Reparar todo</button></div>
+  <p class="ficha-tecnica">Linaje de datos y análisis de impacto. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/linaje-impacto.md">Cómo funciona</a></p>
+</div></section>
+
+<section class="obra azul" id="detector" aria-labelledby="t-detector"><div class="ancho">
+  <div class="cabeza"><h2 id="t-detector">¿Puedes esconder un pago raro?</h2>
+  <p>Arrastra tu pago y trata de pasar más de $3.000.000 sin que el detector lo note. Lo compara con los 8 pagos más parecidos.</p></div>
+  <canvas id="mapa-pagos" role="img" aria-label="Mapa de pagos según hora y monto. Usa los controles de hora y monto para mover el tuyo."></canvas>
+  <div class="palancas"><div><label for="hora">Hora <output id="hora-v" for="hora"></output></label><input type="range" id="hora" min="0" max="1000" value="900"></div><div><label for="monto">Monto <output id="monto-v" for="monto"></output></label><input type="range" id="monto" min="0" max="1000" value="880"></div></div>
+  <p class="dice" id="pago-dice" aria-live="polite"></p>
+  <p class="ficha-tecnica">Detección de anomalías por vecinos cercanos. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/detector-pagos.md">Cómo funciona</a></p>
+</div></section>
+
+<section class="obra clara" id="pregunta" aria-labelledby="t-preg"><div class="ancho">
+  <div class="cabeza"><h2 id="t-preg">¿Y si le preguntas a tus datos?</h2>
+  <p>Escribe como hablas. La frase se convierte en una consulta SQL y se calcula sobre 1.200 ventas ficticias.</p></div>
+  <form id="preguntar"><label class="oculto" for="frase">Tu pregunta</label><input type="text" id="frase" value="¿Qué producto se vendió más en 2026?" maxlength="90" autocomplete="off" enterkeyhint="search"><button class="boton">Preguntar</button></form>
+  <div class="sugerencias"><button type="button">Ventas por región</button><button type="button">Café por mes en 2026</button><button type="button">Web o tienda en el sur</button><button type="button">¿Cuál fue el peor mes de 2025?</button></div>
+  <div class="resuelto"><pre id="consulta-sql" aria-label="Consulta SQL"></pre><div><p class="dice" id="respuesta" aria-live="polite"></p><canvas id="g-pregunta" role="img"></canvas></div></div>
+  <p class="ficha-tecnica">De lenguaje natural a SQL, con reglas y sin IA. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/preguntas-sql.md">Cómo funciona</a></p>
+</div></section>
+
+<section class="obra amarilla" id="atasco" aria-labelledby="t-atasco"><div class="ancho">
+  <div class="cabeza"><h2 id="t-atasco">¿Dónde se atasca el trabajo?</h2>
+  <p>Cada cuadro es una solicitud. Reparte ocho personas entre las etapas hasta que deje de acumularse, o automatiza las revisiones simples.</p></div>
+  <dl class="cifras"><div><dt>Una solicitud nueva tardaría</dt><dd id="espera">–</dd></div><div><dt>Resueltas</dt><dd id="hechas">0</dd></div><div><dt>Personas libres</dt><dd id="libres"></dd></div></dl>
+  <div class="taller"><ol class="etapas"></ol><canvas id="g-cola" aria-hidden="true"></canvas></div>
+  <p class="dice" id="cola-dice" aria-live="polite"></p>
+  <label class="linea"><input type="checkbox" id="automatizar"> Automatizar las revisiones simples</label>
+  <div class="fila"><button type="button" class="boton suave" id="reiniciar">Empezar de nuevo</button></div>
+  <p class="ficha-tecnica">Simulación de colas y capacidad. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/simulador-atascos.md">Cómo funciona</a></p>
+</div></section>
+
+<div class="ancho mas-ideas">
   <section class="caso" id="automatizacion-auditorias">
     <div>
       <h2>¿Qué cambió desde la última revisión?</h2>
@@ -154,14 +204,20 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
       <p class="total" id="mesa-total" aria-live="polite"></p>
     </div>
   </section>
+</div>
 </main>
 <footer class="ancho">
   <a href="https://github.com/nmunozcab">GitHub</a>
   <a href="https://www.linkedin.com/in/nmunozcb">LinkedIn</a>
   <a href="https://github.com/nmunozcab/portafolio">Código de esta página</a>
 </footer>
+<script src="base.js?v=1"></script>
+<script src="linaje.js?v=1"></script>
+<script src="detector.js?v=1"></script>
+<script src="pregunta.js?v=1"></script>
+<script src="cola.js?v=1"></script>
 <script src="demos.js?v=2"></script>
 <script src="graficos.js?v=2"></script>
-<script src="portada.js?v=2"></script>
+<script src="portada.js?v=3"></script>
 </body>
 </html>
