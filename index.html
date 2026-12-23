@@ -57,7 +57,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.telon{display:none}header .ancho>:not(.portada){animation:none}}
 </style>
-<link rel="stylesheet" href="proyectos.css?v=4">
+<link rel="stylesheet" href="proyectos.css?v=5">
 </head>
 <body>
 <div class="telon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -120,12 +120,13 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
 
 <section class="obra azul" id="chat-preciso" aria-labelledby="t-chat-preciso"><div class="ancho">
   <div class="cabeza"><h2 id="t-chat-preciso">¿Y si el chatbot no inventara?</h2>
-  <p>Pregúntale por la guía. Responde con la frase exacta y te muestra de dónde salió. Si no está escrito, te lo dice.</p></div>
+  <p>Elige un tema o escribe. Responde con la frase exacta de la guía. Si duda, te pregunta. Si no está escrito, te lo dice.</p></div>
   <div class="conversa"><div><div class="telefono"><div id="charla" role="log" aria-live="polite" tabindex="0" aria-label="Conversación"></div>
+  <div id="chat-sugiere" aria-label="Preguntas sugeridas" role="group"></div>
   <form id="chatear"><label class="oculto" for="chat-frase">Tu pregunta</label><input type="text" id="chat-frase" placeholder="Escribe tu pregunta" maxlength="120" autocomplete="off" enterkeyhint="send"><button class="boton">Enviar</button></form></div>
-  <div class="sugerencias" id="chat-ideas"><button type="button">Perdí la boleta, ¿qué hago?</button><button type="button">¿Me pagan una cerveza?</button><button type="button">¿Puedo llevar a mi perro?</button></div></div>
+  <strong class="titulo-temas">Temas que conoce</strong><div class="sugerencias" id="chat-temas"></div></div>
   <div class="papel"><h3>Guía de viajes y gastos</h3><p>Es editable: cambia un monto y vuelve a preguntar.</p><ol id="guia"></ol></div></div>
-  <p class="ficha-tecnica">Respuestas con cita. Buscador con reglas, sin IA generativa. Guía ficticia. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/chat-preciso.md">Cómo funciona</a></p>
+  <p class="ficha-tecnica">Conversación guiada y respuestas con cita. Reglas, sin IA generativa. Guía ficticia. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/chat-preciso.md">Cómo funciona</a></p>
 </div></section>
 
 <section class="obra noche" id="maquina-aprende" aria-labelledby="t-maquina-aprende"><div class="ancho">
@@ -191,7 +192,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
 <script src="detector.js?v=1"></script>
 <script src="pregunta.js?v=1"></script>
 <script src="cola.js?v=2"></script>
-<script src="chat.js?v=1"></script>
+<script src="chat.js?v=2"></script>
 <script src="aprende.js?v=1"></script>
 <script src="cambios.js?v=1"></script>
 <script src="edificio.js?v=1"></script>

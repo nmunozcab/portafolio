@@ -208,7 +208,7 @@
 
 /* Chatbot que no inventa */
 .conversa{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
-.telefono{display:flex;flex-direction:column;height:480px;background:var(--claro);color:var(--tinta)}
+.telefono{display:flex;flex-direction:column;height:520px;background:var(--claro);color:var(--tinta)}
 #charla{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:auto;display:flex;flex-direction:column;gap:10px;padding:18px 16px}
 #charla p{max-width:84%;padding:10px 14px;line-height:1.4;overflow-wrap:anywhere;animation:subir .3s}
 #charla p:first-child{margin-top:auto}
@@ -221,8 +221,16 @@
 #chatear input,#ensenar input{flex:1;min-width:0;border:0;background:none;padding:0 14px;min-height:54px;font-size:1rem!important}
 #chatear input:focus-visible,#ensenar input:focus-visible{outline-offset:-3px;outline-color:#3654c4}
 #chatear .boton{background:var(--tinta);color:#fff!important;min-height:54px}
-#chat-ideas button{border-color:#8199ec}
-#chat-ideas button:hover{background:var(--acento);color:var(--suelo)}
+.titulo-temas{display:block;margin-top:16px}
+#chat-temas{margin-top:8px}
+#chat-temas button{border-color:#8199ec}
+#chat-temas button:hover{background:var(--acento);color:var(--suelo)}
+.opciones{display:flex;flex-wrap:wrap;gap:6px;animation:subir .3s}
+.opciones button,#chat-sugiere button{min-height:44px;padding:8px 12px;border:1.5px solid #3654c4;background:#fff;color:#2a45ad;font-size:.94rem;font-weight:600;line-height:1.25;text-align:left;cursor:pointer}
+.opciones button:hover,#chat-sugiere button:hover{background:#dfe5f8}
+#chat-sugiere{display:grid;background:#fff}
+#chat-sugiere button{border-width:1px 0 0;border-color:#c3cbe4}
+.telefono :focus-visible{outline-color:#3654c4;outline-offset:-3px}
 .papel h3{margin:0 0 4px;font-size:1.125rem}
 .papel>p{color:var(--suave);margin-bottom:12px}
 #guia{position:relative;height:300px;overflow-y:auto;margin:0;padding:0 14px 0 0;list-style:none;counter-reset:p;scrollbar-color:#8199ec #0000}

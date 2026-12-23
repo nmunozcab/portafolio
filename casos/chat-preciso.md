@@ -8,7 +8,7 @@ Un asistente que responde con seguridad algo que no está escrito es peor que un
 
 ## Solución y enfoque
 
-La pregunta se separa en palabras y se compara con las que identifican cada regla de la guía, aceptando un error de tipeo. La respuesta es siempre la frase del documento, con su número. Si aparece un tema que la guía no trata, lo avisa.
+La pregunta se separa en palabras y se compara con las que identifican cada regla de la guía, aceptando un error de tipeo. La respuesta es siempre la frase del documento, con su número. Mientras la persona escribe, sugiere preguntas que sí puede responder. Si duda, ofrece las más cercanas. Si aparece un tema que la guía no trata, lo dice y muestra lo que sí sabe.
 
 **Tecnologías y capacidades:** Búsqueda por palabras clave · respuestas con cita · control de calidad.
 
