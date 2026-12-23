@@ -2,8 +2,6 @@
 
 > **Caso ilustrativo:** reconstrucción con datos ficticios, no captura del sistema real.
 
-![Vista ilustrativa: Radar de información](../assets/radar-informacion.svg)
-
 ## Problema
 
 Hay muchas fuentes y temas posibles. Seleccionar información relevante y evitar duplicados requiere criterio y revisión.
@@ -18,11 +16,11 @@ Normalizar candidatas, detectar coincidencias, aplicar una puntuación transpare
 
 ## Ejemplo reproducible
 
-Cuatro noticias de ejemplo: dos versiones de un tema, una guía práctica y un artículo con fuente débil.
+18 titulares inventados. Cada uno suma puntos por los temas elegidos y pierde por antigüedad. Si comparte más de la mitad de las palabras con otro, se descarta por repetido.
 
-**Resultado esperado:** Conserva una versión por tema, ordena las candidatas restantes y marca el contenido con fuente insuficiente para investigación, sin publicar.
+**Resultado esperado:** los tres con más puntos quedan cerca del centro y en la lista, con la razón a la vista.
 
-[Probar la demo](https://nmunozcab.github.io/portafolio/#radar-informacion)
+[Probar la demo](https://nmunozcab.github.io/portafolio/#radar-informacion) · [Ver el código](../radar.js)
 
 ## Alcance y confidencialidad
 

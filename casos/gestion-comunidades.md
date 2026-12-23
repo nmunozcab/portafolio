@@ -2,8 +2,6 @@
 
 > **Caso ilustrativo:** reconstrucción con datos ficticios, no captura del sistema real.
 
-![Vista ilustrativa: Gestión de comunidades](../assets/gestion-comunidades.svg)
-
 ## Problema
 
 Una comunidad administra cuotas y pagos en planillas dispersas. Conciliar transferencias exige revisar cada movimiento.
@@ -18,11 +16,11 @@ Separar las obligaciones emitidas de los ingresos, conciliar transferencias con 
 
 ## Ejemplo reproducible
 
-Tres cuotas ficticias de $10.000; dos transferencias distintas de $10.000 y una fila bancaria duplicada. Una transferencia se identifica y la otra queda por clasificar. El duplicado no suma ingresos.
+24 departamentos ficticios con cuota de $45.000 y 21 movimientos con mensajes escritos de distintas formas. Uno viene repetido y dos no dicen de quién son.
 
-**Resultado esperado:** 1 cuota saldada; $20.000 pendientes; $10.000 sin clasificar; $0 añadido por la fila duplicada.
+**Resultado esperado:** 18 departamentos pagados de forma automática. El repetido no suma, y una persona asigna los dos sin identificar.
 
-[Probar la demo](https://nmunozcab.github.io/portafolio/#gestion-comunidades)
+[Probar la demo](https://nmunozcab.github.io/portafolio/#gestion-comunidades) · [Ver el código](../edificio.js)
 
 ## Alcance y confidencialidad
 

@@ -2,8 +2,6 @@
 
 > **Caso ilustrativo:** reconstrucción con datos ficticios, no captura del sistema real.
 
-![Vista ilustrativa: Mesa de agentes de IA](../assets/mesa-agentes.svg)
-
 ## Problema
 
 Cuando varios asistentes trabajan sobre una tarea, sus respuestas pueden perder contexto o producir propuestas sin evidencia.
@@ -18,11 +16,11 @@ Separar los roles de coordinación, implementación, revisión y pruebas. Regist
 
 ## Ejemplo reproducible
 
-Tablero kanban con tres tareas ficticias: Reporte espera aprobación, Planilla está en pruebas y Correo en revisión.
+Cinco trabajos ficticios. Tres traen un problema: una suma que no cuadra, una cuenta bancaria cambiada por correo y un borrado sin respaldo.
 
-**Resultado esperado:** Cada tarea avanza al cumplir revisión y pruebas. Sin ellas no se puede aprobar, y la aprobación siempre la da una persona.
+**Resultado esperado:** la persona decide primero y después ve qué encontraron la revisión y la prueba. La aprobación siempre es humana.
 
-[Probar la demo](https://nmunozcab.github.io/portafolio/#mesa-agentes)
+[Probar la demo](https://nmunozcab.github.io/portafolio/#mesa-agentes) · [Ver el código](../mesa.js)
 
 ## Alcance y confidencialidad
 

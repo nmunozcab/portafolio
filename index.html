@@ -30,7 +30,6 @@ h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.05;letter-spacing:-.035em;max-
 h2{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.12;letter-spacing:-.025em}
 a{color:var(--acento);text-underline-offset:4px}
 :focus-visible{outline:3px solid var(--acento);outline-offset:3px}
-.demo :focus-visible{outline-color:var(--suelo)}
 header{padding-block:28px 48px;position:relative;background:var(--acento);color:var(--suelo)}
 header .ancho>:not(.portada){animation:subir .7s .35s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes subir{from{opacity:0;transform:translateY(28px)}}
@@ -45,43 +44,10 @@ header .ancho>:not(.portada){animation:subir .7s .35s cubic-bezier(.2,.8,.2,1) b
 .marca img{width:48px;height:48px}
 .marca span{display:block;font-size:.94rem}
 header p{margin-top:18px;max-width:46ch;font-size:1.1rem}
-.caso{border-top:1px solid #34437c;padding-block:48px;display:grid;gap:28px;scroll-margin-top:8px}
-.caso p{margin-top:14px;color:var(--suave);max-width:42ch}
-.demo{background:var(--claro);color:var(--tinta);border-radius:16px;padding:20px;min-width:0}
-.grafico{display:block;width:calc(100% + 40px);height:250px;margin:-20px -20px 18px;background:var(--tinta);border-radius:16px 16px 0 0;cursor:pointer;touch-action:pan-y}
-.demo p{margin:0;color:var(--gris);font-size:.94rem;max-width:none}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.97rem}
-th{text-align:left;font-weight:600;color:var(--gris);font-size:.86rem;padding:0 10px 8px 0}
-td{border-top:1px solid var(--linea);padding:9px 10px 9px 0;height:50px}
-th:last-child,td:last-child{padding-right:0}
-.estado{font-weight:600}
-.estado.ojo{background:var(--acento);border-radius:6px;padding:3px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.estado.no{color:var(--gris);font-weight:400}
-select{font:inherit;color:inherit;background:#fff;border:1px solid #8f99bb;border-radius:8px;padding:7px 6px;max-width:100%}
 label.linea{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:600}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--suelo);margin:0;flex:none}
-.marca-paso{display:grid;place-items:center start;min-height:32px;cursor:pointer}
-input:disabled{opacity:.45;cursor:not-allowed}
 input[type=range]{width:100%;height:32px;accent-color:var(--suelo);margin:0 0 10px;display:block}
-.demo .total{border-top:2px solid var(--tinta);margin-top:6px;padding-top:14px;color:var(--tinta);font-weight:600;font-size:1rem;min-height:4.4em}
-.caso:first-child{border-top:0}
-.caso:last-child{border-bottom:1px solid #34437c}
 footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
-@media(max-width:480px){
-  .demo{padding:16px 14px}
-  .grafico{width:calc(100% + 28px);margin:-16px -14px 14px;height:220px}
-  table{font-size:.88rem}
-  th{font-size:.8rem}
-  th,td{padding-right:6px}
-  select{padding:7px 2px}
-}
-@media(max-width:350px){.demo{padding:14px 10px}.grafico{width:calc(100% + 20px);margin:-14px -10px 12px}table{font-size:.82rem}th,td{padding-right:4px}.estado.ojo{padding:3px 5px}}
-@media(min-width:860px){
-  .caso{grid-template-columns:4fr 6fr;gap:64px;padding-block:72px;align-items:start}
-  .demo{padding:28px}
-  .grafico{width:calc(100% + 56px);margin:-28px -28px 22px;height:290px}
-  .demo .total{min-height:0}
-}
 @media(min-width:920px){
   header{min-height:min(80svh,720px);display:grid;align-items:center}
   header .ancho{width:100%}
@@ -91,7 +57,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.telon{display:none}header .ancho>:not(.portada){animation:none}}
 </style>
-<link rel="stylesheet" href="proyectos.css?v=1">
+<link rel="stylesheet" href="proyectos.css?v=2">
 </head>
 <body>
 <div class="telon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -106,10 +72,10 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <li><a href="#detector">¿Puedes esconder un pago raro?</a></li>
   <li><a href="#pregunta">¿Y si le preguntas a tus datos?</a></li>
   <li><a href="#atasco">¿Dónde se atasca el trabajo?</a></li>
-  <li><a href="#automatizacion-auditorias">¿Qué cambió desde la última revisión?</a></li>
+  <li><a href="#automatizacion-auditorias">¿Encuentras los 4 cambios?</a></li>
   <li><a href="#gestion-comunidades">¿Quién pagó y quién falta?</a></li>
-  <li><a href="#radar-informacion">¿Qué vale la pena leer?</a></li>
-  <li><a href="#mesa-agentes">¿Qué está listo para aprobar?</a></li>
+  <li><a href="#radar-informacion">¿Qué vale la pena leer hoy?</a></li>
+  <li><a href="#mesa-agentes">¿Tú lo aprobarías?</a></li>
 </ol></nav>
 <main>
 <section class="obra noche" id="linaje" aria-labelledby="t-linaje"><div class="ancho">
@@ -150,61 +116,44 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <p class="ficha-tecnica">Simulación de colas y capacidad. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/simulador-atascos.md">Cómo funciona</a></p>
 </div></section>
 
-<div class="ancho mas-ideas">
-  <section class="caso" id="automatizacion-auditorias">
-    <div>
-      <h2>¿Qué cambió desde la última revisión?</h2>
-      <p>Comparar registros a mano toma horas. Aquí se compara solo y muestra qué revisar, sin borrar nada.</p>
-      <p><a href="https://github.com/nmunozcab/portafolio/blob/main/casos/automatizacion-auditorias.md">Detalle de auditorías</a></p>
-    </div>
-    <div class="demo">
-      <canvas class="grafico" id="g-aud" role="img" aria-label="Comparación de cada registro, antes y hoy. El detalle está en la tabla."></canvas>
-      <table><thead><tr><th>Caso</th><th>Antes</th><th>Hoy</th><th>Estado</th></tr></thead><tbody id="aud"></tbody></table>
-      <label class="linea"><input type="checkbox" id="completa" checked> La información de hoy llegó completa</label>
-      <p class="total" id="aud-total" aria-live="polite"></p>
-    </div>
-  </section>
+<section class="obra clara" id="automatizacion-auditorias" aria-labelledby="t-automatizacion-auditorias"><div class="ancho">
+  <div class="cabeza"><h2 id="t-automatizacion-auditorias">¿Encuentras los 4 cambios?</h2>
+  <p>Es la misma planilla en dos fechas. Alguien cambió cuatro datos. Búscalos a ojo y después deja que lo haga la máquina.</p></div>
+  <dl class="cifras"><div><dt>Encontrados</dt><dd id="cambios-van"></dd></div><div><dt>Tu tiempo</dt><dd id="cambios-tiempo"></dd></div></dl>
+  <div class="cortes"><div><h3>Antes</h3><div class="corte" id="corte-antes"></div></div><div><h3>Hoy</h3><div class="corte" id="corte-hoy"></div></div></div>
+  <p class="dice" id="cambios-dice" aria-live="polite"></p>
+  <div class="fila"><button type="button" class="boton" id="cambios-maquina">Que lo haga la máquina</button><button type="button" class="boton suave" id="cambios-otra">Otra planilla</button></div>
+  <p class="ficha-tecnica">Automatización de auditorías: comparación entre dos cortes. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/automatizacion-auditorias.md">Cómo funciona</a></p>
+</div></section>
 
-  <section class="caso" id="gestion-comunidades">
-    <div>
-      <h2>¿Quién pagó y quién falta?</h2>
-      <p>Tres cuotas de $10.000 y un banco que repite una transferencia. Asigna cada pago y las cuentas se ordenan.</p>
-      <p><a href="https://github.com/nmunozcab/portafolio/blob/main/casos/gestion-comunidades.md">Detalle de comunidades</a></p>
-    </div>
-    <div class="demo">
-      <canvas class="grafico" id="g-pagos" role="img" aria-label="Transferencias del banco ubicadas en la cuota que pagan. El detalle está en la tabla."></canvas>
-      <table><thead><tr><th>Pago</th><th>Monto</th><th>Corresponde a</th></tr></thead><tbody id="pagos"></tbody></table>
-      <p class="total" id="pagos-total" aria-live="polite"></p>
-    </div>
-  </section>
+<section class="obra noche" id="gestion-comunidades" aria-labelledby="t-gestion-comunidades"><div class="ancho">
+  <div class="cabeza"><h2 id="t-gestion-comunidades">¿Quién pagó y quién falta?</h2>
+  <p>Llegan transferencias y cada persona escribe el mensaje como quiere. El programa entiende de qué departamento es y le prende la luz.</p></div>
+  <div class="barrio"><div class="edificio"><div id="ventanas"></div><div class="base-edificio"><i class="puerta"></i></div></div>
+  <div class="lado"><div class="cartola"><small>Mensaje de la transferencia</small><p id="mensaje"></p><p id="lectura"></p></div>
+  <dl class="cifras"><div><dt>Pagaron</dt><dd id="pagados"></dd></div><div><dt>Falta recibir</dt><dd id="falta"></dd></div></dl>
+  <p class="dice" id="edificio-dice"></p>
+  <div class="fila"><button type="button" class="boton" id="pago-todos">Recibir todos</button><button type="button" class="boton suave" id="pago-uno">Uno más</button><button type="button" class="boton suave" id="pago-reiniciar">De nuevo</button></div></div></div>
+  <p class="ficha-tecnica">Gestión de comunidades: conciliación de pagos. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/gestion-comunidades.md">Cómo funciona</a></p>
+</div></section>
 
-  <section class="caso" id="radar-informacion">
-    <div>
-      <h2>¿Qué vale la pena leer?</h2>
-      <p>Descarta lo repetido y filtra por puntaje. Una persona decide qué se publica.</p>
-      <p><a href="https://github.com/nmunozcab/portafolio/blob/main/casos/radar-informacion.md">Detalle del radar</a></p>
-    </div>
-    <div class="demo">
-      <canvas class="grafico" id="g-radar" role="img" aria-label="Filtro que separa los temas que llegan de los que vale la pena leer. El detalle está en la tabla."></canvas>
-      <label class="linea" for="umbral">Puntaje mínimo: <output id="umbral-v">70</output></label>
-      <input type="range" id="umbral" min="30" max="95" value="70">
-      <table><thead><tr><th>Tema</th><th>Puntaje</th><th>Estado</th></tr></thead><tbody id="temas"></tbody></table>
-    </div>
-  </section>
+<section class="obra azul" id="radar-informacion" aria-labelledby="t-radar-informacion"><div class="ancho">
+  <div class="cabeza"><h2 id="t-radar-informacion">¿Qué vale la pena leer hoy?</h2>
+  <p>Elige tus temas. Lo que más te sirve se acerca al centro, y lo repetido o ajeno queda en la orilla.</p></div>
+  <div class="sala"><canvas id="g-radar" role="img" aria-label="Radar de titulares. Los tres más cercanos al centro están en la lista."></canvas>
+  <div><strong>Me interesa</strong><div id="gustos"></div><ol id="lecturas"></ol><p class="dice" id="radar-dice" aria-live="polite"></p></div></div>
+  <p class="ficha-tecnica">Radar de información: puntaje de relevancia. Titulares inventados. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/radar-informacion.md">Cómo funciona</a></p>
+</div></section>
 
-  <section class="caso" id="mesa-agentes">
-    <div>
-      <h2>¿Qué está listo para aprobar?</h2>
-      <p>Los asistentes de IA hacen las tareas y tú das el visto bueno. Sin revisión y pruebas, no se puede aprobar.</p>
-      <p><a href="https://github.com/nmunozcab/portafolio/blob/main/casos/mesa-agentes.md">Detalle de la mesa de agentes</a></p>
-    </div>
-    <div class="demo">
-      <canvas class="grafico" id="g-mesa" role="img" aria-label="Tablero kanban con las tareas en revisión, en pruebas, por aprobar y listas. El detalle está en la tabla."></canvas>
-      <table class="tablero"><thead><tr><th>Tarea</th><th>Revisada</th><th>Probada</th><th>Aprobada</th></tr></thead><tbody id="tareas"></tbody></table>
-      <p class="total" id="mesa-total" aria-live="polite"></p>
-    </div>
-  </section>
-</div>
+<section class="obra amarilla" id="mesa-agentes" aria-labelledby="t-mesa-agentes"><div class="ancho">
+  <div class="cabeza"><h2 id="t-mesa-agentes">¿Tú lo aprobarías?</h2>
+  <p>Unos asistentes de IA prepararon cinco trabajos. Algunos traen un error. Decide y después mira qué encontró la revisión.</p></div>
+  <div class="mesa"><article class="hoja" id="hoja"></article>
+  <div><div id="avance" role="img"></div><p class="dice" id="mesa-dice" aria-live="polite"></p>
+  <div class="fila"><button type="button" class="boton" id="aprobar">Aprobar</button><button type="button" class="boton suave" id="devolver">Devolver</button><button type="button" class="boton" id="siguiente" hidden>Siguiente</button></div></div></div>
+  <p class="ficha-tecnica">Mesa de agentes: control humano. Simulación, sin IA conectada. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/mesa-agentes.md">Cómo funciona</a></p>
+</div></section>
+
 </main>
 <footer class="ancho">
   <a href="https://github.com/nmunozcab">GitHub</a>
@@ -216,8 +165,10 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
 <script src="detector.js?v=1"></script>
 <script src="pregunta.js?v=1"></script>
 <script src="cola.js?v=1"></script>
-<script src="demos.js?v=2"></script>
-<script src="graficos.js?v=2"></script>
+<script src="cambios.js?v=1"></script>
+<script src="edificio.js?v=1"></script>
+<script src="radar.js?v=1"></script>
+<script src="mesa.js?v=1"></script>
 <script src="portada.js?v=3"></script>
 </body>
 </html>
