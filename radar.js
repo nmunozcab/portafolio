@@ -1,6 +1,6 @@
 // ¿Qué vale la pena leer hoy? Mientras más te sirve un titular, más cerca del centro queda.
 (() => {
-  const { quieto, lienzo, letra, mezcla } = Base;
+  const { quieto, alLlegar, lienzo, letra, mezcla } = Base;
   const TEMAS = { Datos: /\b(datos?|planillas?|tableros?|sql)\b/, IA: /\b(ia|asistentes?|chatbots?)\b/, Auditoría: /\b(auditor\w*|controles|control|revision\w*)\b/, Seguridad: /\b(claves?|fraudes?|estafas?|respaldos?)\b/, Impuestos: /\b(iva|impuestos?|renta|facturas?)\b/, Fútbol: /\b(gol|partidos?|hinchas?|arqueros?)\b/ };
   // Titulares inventados: texto y hace cuántos días salió
   const NOTAS = [["Cómo un asistente de IA ordenó diez mil planillas", 0], ["Asistente de IA ordenó diez mil planillas en una noche", 0], ["Cinco controles simples para detectar fraudes", 1], ["Guía corta: datos limpios antes de usar IA", 2], ["El arquero que estudia los datos de cada penal", 0], ["Facturas repetidas: un control que se hace solo", 1], ["Claves débiles, el problema de siempre", 3], ["Auditores aprenden SQL y ahorran horas", 0], ["Lo que cambia en la declaración de renta", 1], ["Chatbots que inventan: por qué hace falta revisión", 2], ["Hinchas arman tablero con los goles del barrio", 4], ["Respaldos: la prueba que nadie hace", 1], ["Estafas con facturas falsas: tres señales", 0], ["Auditoría continua con datos y asistentes", 5], ["IVA explicado en cuatro dibujos", 6], ["Partido suspendido por un perro muy hábil", 0], ["Tres recetas con zapallo", 0], ["Tableros que nadie mira y cómo arreglarlos", 3]].map(([t, dias], i) => ({ t, dias, a: i * 2.399 + 0.4, r: 1, visto: 0 }));
@@ -46,4 +46,6 @@
     });
   }).ajustar;
   calcular();
+  // Al llegar, los titulares salen del centro y cada uno busca su lugar
+  alLlegar(tela, () => { if (!quieto.matches) NOTAS.forEach((n) => { n.r = 0; }); });
 })();

@@ -91,4 +91,9 @@
   forma.addEventListener("submit", (e) => { e.preventDefault(); preguntar(campo.value); });
   $("#chat-temas").append(...REGLAS.map((r) => boton(r.tema, () => preguntar(r.q, r))));
   globo("bot", "Hola. Sé de la guía de viajes y gastos. Elige un tema o escríbeme."); globo("tu", REGLAS[2].q); citar([REGLAS[2]]); ofrecer(vecinas(REGLAS[2]));
+  // Al llegar, conversa sola: una que sabe y una que no
+  let ejemplo = "";
+  Base.solo($(".telefono"), async (espera) => {
+    for (ejemplo of ["Perdí la boleta", "¿Puedo llevar a mi perro?"]) { await Base.teclear(campo, ejemplo, espera, sugerir); await espera(500); preguntar(ejemplo); await espera(2600); }
+  }, () => { if (campo.value && ejemplo.startsWith(campo.value)) { campo.value = ""; sugerir(); } });
 })();

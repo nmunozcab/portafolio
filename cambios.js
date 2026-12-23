@@ -44,5 +44,7 @@
   $("#cambios-otra").addEventListener("click", nueva);
   setInterval(() => { if (!fin && visto && !document.hidden) pintar(); }, 500);
   nueva();
-  alLlegar(hoyEl, () => { visto = true; if (!halladas.size) inicio = performance.now(); pintar(); });
+  alLlegar(hoyEl, () => { visto = true;
+    [antesEl, hoyEl].forEach((c) => { [...c.children].forEach((x, i) => x.style.setProperty("--i", i)); c.classList.add("reparte"); setTimeout(() => c.classList.remove("reparte"), 1300); });
+    if (!halladas.size) inicio = performance.now(); pintar(); });
 })();

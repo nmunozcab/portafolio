@@ -1,6 +1,6 @@
 // Pregúntale a tus datos: pasa una frase en español a una consulta y la calcula aquí mismo. Reglas, no IA.
 (() => {
-  const { quieto, azar, lienzo, pesos, letra } = Base;
+  const { quieto, azar, lienzo, pesos, letra, solo, teclear } = Base;
   const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   const LISTAS = { region: ["Norte", "Centro", "Sur"], producto: ["Café", "Té", "Pan", "Queso"], canal: ["Web", "Tienda"], anio: [2025, 2026], mes: MESES };
   const r = azar(21), elegir = (l, p) => { let x = r() * p.reduce((a, b) => a + b); return l[p.findIndex((q) => (x -= q) < 0)]; };
@@ -95,5 +95,12 @@
     g.globalAlpha = 1; g.fillStyle = "#0c1432"; g.textAlign = "center"; g.textBaseline = "middle";
     rotulos.forEach((x) => { g.font = letra(x.peso, w < 600 ? 13 : 15); g.fillText(x.t, x.x, x.y); });
   });
+  const EJEMPLOS = [campo.value, "Café por mes en 2026"];
+  if (!quieto.matches) campo.value = "Ventas por región";
   preguntar(campo.value);
+  // Al llegar, escribe y consulta sola dos ejemplos
+  let actual = "";
+  solo(forma, async (espera) => {
+    for (actual of EJEMPLOS) { await teclear(campo, actual, espera); await espera(350); preguntar(actual); await espera(3600); }
+  }, () => { if (actual && actual.startsWith(campo.value)) campo.value = actual; });
 })();

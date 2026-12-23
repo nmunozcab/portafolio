@@ -26,6 +26,16 @@ window.Base = (() => {
   };
   // Hace algo una sola vez, cuando la persona llega a esa parte
   const alLlegar = (el, hacer) => new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); hacer(); } }, { threshold: 0.5 }).observe(el);
+  // Demostración: al llegar corre sola una vez y se detiene apenas la persona toca o escribe ahí
+  const solo = (el, guion, alParar) => {
+    if (quieto.matches) return;
+    const obra = el.closest(".obra"); let sigue = true;
+    const parar = () => { if (sigue) { sigue = false; alParar?.(); } };
+    ["pointerdown", "click", "keydown", "focusin", "input"].forEach((e) => obra.addEventListener(e, (x) => { if (x.isTrusted || e === "click") parar(); }, { capture: true, passive: true }));
+    const espera = (ms) => new Promise((r) => setTimeout(() => { if (sigue) r(); }, ms)); // si se detuvo, no continúa
+    alLlegar(el, async () => { if (!sigue) return; await espera(900); await guion(espera); sigue = false; });
+  };
+  const teclear = async (campo, texto, espera, cada) => { for (let k = 1; k <= texto.length; k++) { campo.value = texto.slice(0, k); cada?.(); await espera(38); } };
   const pesos = (n) => "$" + Math.round(n).toLocaleString("es-CL");
-  return { quieto, azar, lienzo, alLlegar, pesos, letra: (p, px) => `${p} ${px}px Onest, system-ui, sans-serif`, mezcla: (a, b, k) => a + (b - a) * k };
+  return { quieto, azar, lienzo, alLlegar, solo, teclear, pesos, letra: (p, px) => `${p} ${px}px Onest, system-ui, sans-serif`, mezcla: (a, b, k) => a + (b - a) * k };
 })();

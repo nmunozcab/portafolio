@@ -1,6 +1,6 @@
 // ¿Puedes esconder un pago raro? Mide qué tan lejos queda un pago de sus 8 vecinos más parecidos (k-NN).
 (() => {
-  const { quieto, azar, lienzo, pesos, letra } = Base;
+  const { quieto, azar, lienzo, pesos, letra, solo } = Base;
   const r = azar(7), normal = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(6.283 * r());
   const MIN = Math.log10(5000), MAX = Math.log10(10000000);
   // Pagos ficticios: cuatro costumbres distintas. x: hora del día, y: monto en escala logarítmica
@@ -69,4 +69,15 @@
     g.fillStyle = "#0c1432"; g.fillRect(izq ? x - a - 4 : x - 4, my - 11, a + 8, 22); g.fillStyle = "#fff"; g.fillText(n, x, my + 1);
   });
   leer();
+  // Al llegar, el pago pasea solo por el mapa. No muestra dónde esconderse: eso es el juego
+  const suave = (k) => k * k * (3 - 2 * k), voz = () => dice.setAttribute("aria-live", "polite");
+  solo(tela, async (espera) => {
+    dice.setAttribute("aria-live", "off");
+    for (const [x, y] of [[660, 330], [420, 640], [130, 760], [900, 880]]) {
+      const a = +hora.value, b = +monto.value;
+      for (let k = 1; k <= 48; k++) { hora.value = a + (x - a) * suave(k / 48); monto.value = b + (y - b) * suave(k / 48); leer(); await espera(16); }
+      await espera(850);
+    }
+    voz();
+  }, voz);
 })();
