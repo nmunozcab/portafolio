@@ -16,7 +16,7 @@
     ["Taxi", "El taxi se paga solo entre las 22:00 y las 7:00.", "taxi uber auto", "noche hora"],
     ["Aprobación", "La jefatura aprueba los gastos sobre $100.000.", "aprobar aprueba autorizar autoriza jefe jefa jefatura permiso", "gasto"]
   ].map(([tema, texto, clave, ayuda], i) => ({ tema, texto, q: PREGUNTAS[i], clave: clave.split(" "), ayuda: ayuda.split(" ") }));
-  const VACIAS = new Set("a al algo alguien ahi aca como con cual cuales cuando cuanta cuantas cuanto cuantos cuesta de debo deben del demora demoran desde donde e el ella ellos en entre era es esa ese eso esta estan este esto estoy fue gasta gastar gasto gastos ha hace hacer hacen hago hasta hay hola buenas gracias favor ir la las le les lo los limite mas max maximo me mi mis mucho muy necesito ni no nos o para pero pasa pasar plata podria por porque poder pueda puede puedo pues que queda quede quien quiero se sea ser si sin sobre son su sus tan te tengo tener tiempo tiene tienen tipo tomar tope tu tus u un una uno unos usar y ya yo dia dias plazo pagar paga pago pagan cobrar valor monto regla dice documento guia empresa saber tomarme tomo mil millon millones pido piden pedir dan dar darme doy corresponde existe quisiera queria puedes decir nuestro nuestra trabajo comprar compro solicito primero luego despues tarda tardan llega llegar noche hoy manana semana".split(" "));
+  const VACIAS = new Set("a al algo alguien ahi aca como con cual cuales cuando cuanta cuantas cuanto cuantos cuesta de debo deben del demora demoran desde donde e el ella ellos en entre era es esa ese eso esta estan este esto estoy fue gasta gastar gasto gastos ha hace hacer hacen hago hasta hay hola buenas gracias favor ir la las le les lo los limite mas max maximo me mi mis mucho muy necesito ni no nos o para pero pasa pasar plata podria por porque poder pueda puede puedo pues que queda quede quien quiero se sea ser si sin sobre son su sus tan te tengo tener tiempo tiene tienen tipo tomar tope tu tus u un una uno unos usar y ya yo dia dias plazo pagar paga pago pagan cobrar valor monto regla dice documento guia empresa saber tomarme tomo mil millon millones pido piden pedir dan dar darme doy corresponde existe quisiera queria puedes decir nuestro nuestra trabajo comprar compro solicito primero luego despues tarda tardan llega llegar noche hoy manana semana llevar llevo voy".split(" "));
   const plano = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const raiz = (p) => (p.length > 4 ? p.replace(/(es|s)$/, "") : p);
   const cerca = (a, b) => { // acepta un error de tipeo en palabras largas
@@ -68,8 +68,8 @@
     const { reglas, raras, cercanas } = buscar(q), saludo = /^\W*(hola|buenas|buenos dias|buen dia)\b/.test(plano(q)), gracias = /\bgracias\b/.test(plano(q));
     if (reglas.length && !raras.length) { citar(reglas); return ofrecer(vecinas(reglas.at(-1)).filter((r) => !reglas.includes(r))); }
     citar([]);
-    // La palabra más larga suele ser el tema; se muestra tal como la escribió
-    const rara = (q.match(/[\p{L}]+/gu) || []).filter((x) => raras.includes(plano(x))).sort((a, b) => b.length - a.length)[0];
+    // La última palabra desconocida suele ser el tema; se muestra tal como la escribió
+    const rara = (q.match(/[\p{L}]+/gu) || []).filter((x) => raras.includes(plano(x))).at(-1);
     if (!raras.length && !cercanas.length && (saludo || gracias)) { globo("bot", saludo ? "Hola. ¿Qué quieres saber?" : "De nada. ¿Algo más?"); return ofrecer([REGLAS[2], REGLAS[3], REGLAS[7]]); }
     if (cercanas.length) { globo("no", `${raras.length ? "Eso exacto no está en la guía." : "No estoy seguro de haber entendido."} ${cercanas.length > 1 ? "¿Te sirve alguna de estas?" : "¿Te sirve esta?"}`); return ofrecer(cercanas); }
     globo("no", rara ? `La guía no habla de “${rara}”, y prefiero no inventar. Esto sí lo sé:` : "No te entendí. Esto es lo que sí sé:"); ofrecer([REGLAS[2], REGLAS[3], REGLAS[7]]);
