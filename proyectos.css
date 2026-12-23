@@ -176,7 +176,7 @@
 .hoja .ok::after{content:"✓";color:#2a45ad}
 .hoja .ojo{background:#fbe0db}
 .hoja .ojo::after{content:"!";color:#a82412;right:14px}
-.hoja .nota{padding:8px 10px;background:#a82412;color:#fff;font-weight:600;line-height:1.35;animation:citar .35s}
+.hoja .nota{padding:8px 10px;background:#a82412;color:#fff;font-weight:600;line-height:1.35;animation:subir .35s}
 .hoja .timbre{display:block;width:max-content;margin:18px 0 0 auto;padding:4px 14px;border:3px solid #2a45ad;color:#2a45ad;font-size:1.2rem;rotate:-4deg;animation:timbrar .2s}
 @keyframes timbrar{from{scale:1.7;opacity:0}}
 .hoja.entra h3,.hoja.entra dl{animation:repartir .18s}
@@ -303,3 +303,4 @@ footer{padding-bottom:104px}
 @keyframes armar{from{--m:5px;--p:0%}60%{--m:15px}to{--m:24.5px;--p:145%}}
 .corte.reparte>*{animation:voltear .45s cubic-bezier(.2,.9,.2,1) calc(var(--i)*35ms) backwards}
 @keyframes voltear{from{transform:rotateX(90deg)}}
+footer a{display:inline-flex;align-items:center;min-height:44px}
