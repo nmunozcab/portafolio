@@ -274,3 +274,15 @@
 .volver:hover{background:var(--tinta)}
 .volver:focus-visible{outline-color:var(--suelo)}
 header .ancho>.volver{pointer-events:auto}
+
+/* Barra que te sigue: subir y pasar a la otra página */
+.barra{position:fixed;z-index:5;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;box-shadow:0 0 0 2px #14204a;translate:0 calc(100% + 40px);visibility:hidden;transition:translate .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
+.barra.visible{translate:0 0;visibility:visible}
+.barra>*{display:flex;align-items:center;justify-content:center;gap:8px;min-width:52px;min-height:52px;padding:0 16px;border:0;border-radius:0;background:#fff;color:#14204a;font:650 1rem/1.2 Onest,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.barra>*+*{background:#f5c542;border-left:2px solid #14204a}
+.barra>:hover{background:#14204a;color:#fff}
+.barra>:focus-visible{outline:3px solid #3654c4;outline-offset:-5px}
+.barra span{display:none}
+@media(min-width:720px){.barra{right:28px;bottom:28px}.barra span{display:inline}}
+@media(prefers-reduced-motion:reduce){.barra{transition:none}}
+footer{padding-bottom:104px}
