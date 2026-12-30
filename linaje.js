@@ -54,7 +54,7 @@
   });
   document.querySelector("#reparar").addEventListener("click", () => { parar(); romper(null); });
 
-  let acostado, cuadro;
+  let acostado, cuadro, ancho;
   const medir = (w, h) => {
     acostado = w >= 860;
     NODOS.forEach((n) => {
@@ -64,7 +64,8 @@
       n.x = c; n.y = f - (acostado && n.gente ? 34 : 0);
       n.el.style.left = n.x + "px"; n.el.style.top = n.y + "px";
     });
-    cuadro = acostado ? 9 : 5.5;
+    // Si el mapa es bajo, la gente va en más columnas para no tapar el nombre siguiente
+    [cuadro, ancho] = !acostado ? [5.5, Math.floor((w / 4 - 8) / 5.5)] : h < 510 ? [6, 36] : [9, 24];
   };
   const llegada = (n) => (!n.gente ? n : acostado ? { x: n.x - 122, y: n.y } : { x: n.x, y: n.y - 24 }); // la línea termina antes del texto
   const curva = (l, k) => { // punto k (0 a 1) de la línea entre dos partes
@@ -87,7 +88,7 @@
       }
     });
     NODOS.filter((n) => n.gente).forEach((n) => { // cada cuadro es una persona
-      const d = golpe.get(n.id), porFila = acostado ? 24 : Math.floor((w / 4 - 8) / cuadro), x0 = acostado ? n.x - (porFila * cuadro) / 2 : n.x - (porFila * cuadro) / 2, y0 = n.y + 22;
+      const d = golpe.get(n.id), porFila = ancho, x0 = acostado ? n.x - (porFila * cuadro) / 2 : n.x - (porFila * cuadro) / 2, y0 = n.y + 22;
       for (let i = 0; i < n.gente; i++) {
         const c = i % porFila, f = Math.floor(i / porFila), llega = d === undefined ? 0 : PASO ? Math.max(0, Math.min(1, (t1 - d * PASO - (c + f) * 14) / 260)) : 1;
         const s = (cuadro - 2) * (1 + (quieto.matches ? 0 : Math.sin(llega * Math.PI) * 0.7));
