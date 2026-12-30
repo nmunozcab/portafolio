@@ -7,7 +7,7 @@
   const esTexto = (e) => e.target.matches?.("input[type=text],[contenteditable=true]");
   addEventListener("focusin", (e) => { escribe = esTexto(e); ver(); });
   addEventListener("focusout", () => { escribe = false; ver(); });
-  barra.querySelector("button").addEventListener("click", () => { scrollTo({ top: 0 }); document.querySelector("header a").focus({ preventScroll: true }); });
+  barra.querySelector("button").addEventListener("click", () => { scrollTo({ top: 0 }); document.querySelector(".accesos a").focus({ preventScroll: true }); });
 })();
 
 // El telón: al ir a mis otras páginas se cierra, y ellas abren con el mismo color
@@ -16,7 +16,7 @@
   document.querySelectorAll('a[href^="https://nmunoz.cl/"]').forEach((a) => a.addEventListener("click", (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     e.preventDefault();
-    telon.querySelector("b").textContent = a.textContent;
+    telon.querySelector("b").textContent = a.textContent.trim() || "Inicio";
     telon.classList.add("cerrado");
     setTimeout(() => { location.href = a.href; }, 950);
   }));
