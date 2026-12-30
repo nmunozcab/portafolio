@@ -55,12 +55,17 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   .portada{position:absolute;inset:0;height:100%;margin:0}
   header .ancho>:not(.portada){position:relative;pointer-events:none}
 }
+.telon b{position:absolute;inset:0;display:grid;place-items:center;color:#14204a;font-size:clamp(2.4rem,9vw,6rem);font-weight:700;letter-spacing:-.035em;text-align:center;opacity:0}
+.telon.cerrado{animation:none;visibility:visible;pointer-events:auto}
+.telon.cerrado i{animation-name:cerrar;animation-duration:.5s;animation-fill-mode:both}
+.telon.cerrado b{opacity:1;transition:opacity .3s .35s}
+@keyframes cerrar{from{transform:translateY(101%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.telon{display:none}header .ancho>:not(.portada){animation:none}}
 </style>
 <link rel="stylesheet" href="proyectos.css?v=10">
 </head>
 <body>
-<div class="telon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="telon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
 <header><div class="ancho">
   <div class="marca"><img src="assets/logo.svg?v=2" alt=""><div><strong>Portafolio de Nicolás Muñoz Cabello</strong><span>Ingeniero de Datos y Contador Auditor</span></div></div>
   <canvas class="portada" aria-hidden="true"></canvas>
@@ -191,7 +196,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <a href="https://github.com/nmunozcab/portafolio">Código de esta página</a>
 </footer>
 <div class="barra"><button type="button" aria-label="Subir"><b aria-hidden="true">↑</b><span>Subir</span></button><a href="https://nicolas-munoz-cabello.vercel.app/">Historia laboral</a><a href="https://nicolas-munoz-cabello.vercel.app/conoceme/">Conóceme</a></div>
-<script src="barra.js?v=1"></script>
+<script src="barra.js?v=2"></script>
 <script src="base.js?v=2"></script>
 <script src="linaje.js?v=1"></script>
 <script src="detector.js?v=2"></script>
