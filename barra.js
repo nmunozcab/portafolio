@@ -13,7 +13,7 @@
 // El telón: al ir a mis otras páginas se cierra, y ellas abren con el mismo color
 (() => {
   const telon = document.querySelector(".telon");
-  document.querySelectorAll('a[href^="https://nicolas-munoz-cabello.vercel.app/"]').forEach((a) => a.addEventListener("click", (e) => {
+  document.querySelectorAll('a[href^="https://nmunoz.cl/"]').forEach((a) => a.addEventListener("click", (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     e.preventDefault();
     telon.querySelector("b").textContent = a.textContent;

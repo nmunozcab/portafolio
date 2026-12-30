@@ -1,7 +1,7 @@
 // "Escríbeme": abre una ventana con dos opciones, abrir el correo o copiar la dirección.
 // El mismo archivo se usa en la tarjeta y en el portafolio. Se activa con cualquier [data-escribeme]
 (() => {
-  const correo = window.TARJETA?.correo || "nmzcab@gmail.com";
+  const correo = window.TARJETA?.correo || "hola@nmunoz.cl";
   const estilo = document.createElement("style");
   estilo.textContent = `
 #escribeme{width:min(420px,calc(100vw - 32px));max-width:none;margin:auto;padding:28px 24px 24px;border:0;border-radius:0;background:#fff;color:#14204a;font:400 1rem/1.5 Onest,system-ui,sans-serif;text-align:left;box-shadow:0 0 0 2px #14204a,12px 12px 0 #f5c642}
