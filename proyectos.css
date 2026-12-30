@@ -273,7 +273,9 @@
 .volver{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 18px;background:var(--suelo);color:#fff;font-weight:650;text-decoration:none}
 .volver:hover{background:var(--tinta)}
 .volver:focus-visible{outline-color:var(--suelo)}
-header .ancho>.volver{pointer-events:auto}
+.accesos{display:flex;flex-wrap:wrap;gap:0 10px}
+header .accesos{pointer-events:auto}
+@media(max-width:359px){.accesos .volver{padding:0 13px}}
 
 /* Barra que te sigue: subir y pasar a la otra página */
 .barra{position:fixed;z-index:5;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;box-shadow:0 0 0 2px #14204a;translate:0 calc(100% + 40px);visibility:hidden;transition:translate .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
@@ -283,6 +285,7 @@ header .ancho>.volver{pointer-events:auto}
 .barra>:hover{background:#14204a;color:#fff}
 .barra>:focus-visible{outline:3px solid #3654c4;outline-offset:-5px}
 .barra span{display:none}
+@media(max-width:359px){.barra>*{padding:0 11px;font-size:.9375rem}.barra>button{min-width:46px}}
 @media(min-width:720px){.barra{right:28px;bottom:28px}.barra span{display:inline}}
 @media(prefers-reduced-motion:reduce){.barra{transition:none}}
 footer{padding-bottom:104px}
