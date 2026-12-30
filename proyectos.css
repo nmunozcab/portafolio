@@ -277,7 +277,7 @@
 .volver:hover{background:var(--tinta)}
 .volver:focus-visible{outline-color:var(--suelo)}
 .accesos{display:flex;flex-wrap:wrap;gap:0 10px}
-header .accesos{pointer-events:auto}
+.accesos a{pointer-events:auto}
 @media(max-width:359px){.accesos .volver{padding:0 13px}}
 
 /* Barra que te sigue: subir y pasar a la otra página */
