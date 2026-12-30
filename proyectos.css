@@ -23,6 +23,9 @@
 .dice{font-size:clamp(1.2rem,1rem + .9vw,1.65rem);line-height:1.25;font-weight:650;letter-spacing:-.015em;text-wrap:pretty}
 .fila{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .ficha-tecnica{margin-top:28px!important;font-size:.94rem;opacity:.86}
+.ficha-tecnica button{min-height:44px;padding:0 2px;border:0;background:none;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+.noche .ficha-tecnica button,.azul .ficha-tecnica button{color:var(--acento)}
+.ficha-tecnica button:hover{text-decoration-thickness:2px}
 
 .mapa{position:relative;height:620px;margin-block:8px 20px}
 .mapa canvas{position:absolute;inset:0;height:100%}

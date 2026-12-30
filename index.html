@@ -62,7 +62,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
 @keyframes cerrar{from{transform:translateY(101%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.telon{display:none}header .ancho>:not(.portada){animation:none}}
 </style>
-<link rel="stylesheet" href="proyectos.css?v=11">
+<link rel="stylesheet" href="proyectos.css?v=12">
 </head>
 <body>
 <div class="telon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
@@ -92,7 +92,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <div class="mapa"><canvas aria-hidden="true"></canvas></div>
   <p class="dice" id="linaje-dice" aria-live="polite"></p>
   <div class="fila"><button type="button" class="boton" id="critico">Buscar lo más delicado</button><button type="button" class="boton suave" id="reparar">Reparar todo</button></div>
-  <p class="ficha-tecnica">Linaje de datos y análisis de impacto. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/linaje-impacto.md">Cómo funciona</a></p>
+  <p class="ficha-tecnica">Linaje de datos y análisis de impacto. <button type="button" data-como="linaje-impacto">Cómo funciona</button></p>
 </div></section>
 
 <section class="obra azul" id="detector" aria-labelledby="t-detector"><div class="ancho">
@@ -101,7 +101,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <canvas id="mapa-pagos" role="img" aria-label="Mapa de pagos según hora y monto. Usa los controles de hora y monto para mover el tuyo."></canvas>
   <div class="palancas"><div><label for="hora">Hora <output id="hora-v" for="hora"></output></label><input type="range" id="hora" min="0" max="1000" value="900"></div><div><label for="monto">Monto <output id="monto-v" for="monto"></output></label><input type="range" id="monto" min="0" max="1000" value="880"></div></div>
   <p class="dice" id="pago-dice" aria-live="polite"></p>
-  <p class="ficha-tecnica">Detección de anomalías por vecinos cercanos. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/detector-pagos.md">Cómo funciona</a></p>
+  <p class="ficha-tecnica">Detección de anomalías por vecinos cercanos. <button type="button" data-como="detector-pagos">Cómo funciona</button></p>
 </div></section>
 
 <section class="obra clara" id="pregunta" aria-labelledby="t-preg"><div class="ancho">
@@ -110,7 +110,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <form id="preguntar"><label class="oculto" for="frase">Tu pregunta</label><input type="text" id="frase" value="¿Qué producto se vendió más en 2026?" maxlength="90" autocomplete="off" enterkeyhint="search"><button class="boton">Preguntar</button></form>
   <div class="sugerencias"><button type="button">Ventas por región</button><button type="button">Café por mes en 2026</button><button type="button">Web o tienda en el sur</button><button type="button">¿Cuál fue el peor mes de 2025?</button></div>
   <div class="resuelto"><pre id="consulta-sql" aria-label="Consulta SQL"></pre><div><p class="dice" id="respuesta" aria-live="polite"></p><canvas id="g-pregunta" role="img"></canvas></div></div>
-  <p class="ficha-tecnica">De lenguaje natural a SQL, con reglas y sin IA. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/preguntas-sql.md">Cómo funciona</a></p>
+  <p class="ficha-tecnica">De lenguaje natural a SQL, con reglas y sin IA. <button type="button" data-como="preguntas-sql">Cómo funciona</button></p>
 </div></section>
 
 <section class="obra amarilla" id="atasco" aria-labelledby="t-atasco"><div class="ancho">
@@ -121,7 +121,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <p class="dice" id="cola-dice" aria-live="polite"></p>
   <label class="linea"><input type="checkbox" id="automatizar"> Automatizar las revisiones simples</label>
   <div class="fila"><button type="button" class="boton suave" id="reiniciar">Empezar de nuevo</button></div>
-  <p class="ficha-tecnica">Simulación de colas y capacidad. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/simulador-atascos.md">Cómo funciona</a></p>
+  <p class="ficha-tecnica">Simulación de colas y capacidad. <button type="button" data-como="simulador-atascos">Cómo funciona</button></p>
 </div></section>
 
 <section class="obra azul" id="chat-preciso" aria-labelledby="t-chat-preciso"><div class="ancho">
@@ -132,7 +132,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <form id="chatear"><label class="oculto" for="chat-frase">Tu pregunta</label><input type="text" id="chat-frase" placeholder="Escribe tu pregunta" maxlength="120" autocomplete="off" enterkeyhint="send"><button class="boton">Enviar</button></form></div>
   <strong class="titulo-temas">Temas que conoce</strong><div class="sugerencias" id="chat-temas"></div></div>
   <div class="papel"><h3>Guía de viajes y gastos</h3><p>Es editable: cambia un monto y vuelve a preguntar.</p><ol id="guia"></ol></div></div>
-  <p class="ficha-tecnica">Conversación guiada y respuestas con cita. Reglas, sin IA generativa. Guía ficticia. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/chat-preciso.md">Cómo funciona</a></p>
+  <p class="ficha-tecnica">Conversación guiada y respuestas con cita. Reglas, sin IA generativa. Guía ficticia. <button type="button" data-como="chat-preciso">Cómo funciona</button></p>
 </div></section>
 
 <section class="obra noche" id="maquina-aprende" aria-labelledby="t-maquina-aprende"><div class="ancho">
@@ -144,7 +144,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <div id="conocidos"></div>
   <form id="ensenar"><label class="oculto" for="nombre-dibujo">Nombre de tu dibujo</label><input type="text" id="nombre-dibujo" placeholder="Otra cosa: ¿qué es?" maxlength="18" autocomplete="off"><button class="boton">Enseñar</button></form>
   <div class="fila"><button type="button" class="boton suave" id="borrar">Borrar dibujo</button><button type="button" class="boton suave" id="olvidar">Olvidar todo</button></div></div></div>
-  <p class="ficha-tecnica">Aprendizaje por ejemplos. Tus dibujos no salen de este navegador. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/maquina-aprende.md">Cómo funciona</a></p>
+  <p class="ficha-tecnica">Aprendizaje por ejemplos. Tus dibujos no salen de este navegador. <button type="button" data-como="maquina-aprende">Cómo funciona</button></p>
 </div></section>
 
 <section class="obra clara" id="automatizacion-auditorias" aria-labelledby="t-automatizacion-auditorias"><div class="ancho">
@@ -154,7 +154,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <div class="cortes"><div><h3>Antes</h3><div class="corte" id="corte-antes"></div></div><div><h3>Hoy</h3><div class="corte" id="corte-hoy"></div></div></div>
   <p class="dice" id="cambios-dice" aria-live="polite"></p>
   <div class="fila"><button type="button" class="boton" id="cambios-maquina">Que lo haga la máquina</button><button type="button" class="boton suave" id="cambios-otra">Otra planilla</button></div>
-  <p class="ficha-tecnica">Automatización de auditorías: comparación entre dos cortes. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/automatizacion-auditorias.md">Cómo funciona</a></p>
+  <p class="ficha-tecnica">Automatización de auditorías: comparación entre dos cortes. <button type="button" data-como="automatizacion-auditorias">Cómo funciona</button></p>
 </div></section>
 
 <section class="obra noche" id="gestion-comunidades" aria-labelledby="t-gestion-comunidades"><div class="ancho">
@@ -165,7 +165,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <dl class="cifras"><div><dt>Pagaron</dt><dd id="pagados"></dd></div><div><dt>Falta recibir</dt><dd id="falta"></dd></div></dl>
   <p class="dice" id="edificio-dice"></p>
   <div class="fila"><button type="button" class="boton" id="pago-todos">Recibir todos</button><button type="button" class="boton suave" id="pago-uno">Uno más</button><button type="button" class="boton suave" id="pago-reiniciar">De nuevo</button></div></div></div>
-  <p class="ficha-tecnica">Gestión de comunidades: conciliación de pagos. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/gestion-comunidades.md">Cómo funciona</a></p>
+  <p class="ficha-tecnica">Gestión de comunidades: conciliación de pagos. <button type="button" data-como="gestion-comunidades">Cómo funciona</button></p>
 </div></section>
 
 <section class="obra azul" id="radar-informacion" aria-labelledby="t-radar-informacion"><div class="ancho">
@@ -173,7 +173,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <p>Elige tus temas. Lo que más te sirve se acerca al centro, y lo repetido o ajeno queda en la orilla.</p></div>
   <div class="sala"><canvas id="g-radar" role="img" aria-label="Radar de titulares. Los tres más cercanos al centro están en la lista."></canvas>
   <div><strong>Me interesa</strong><div id="gustos"></div><ol id="lecturas"></ol><p class="dice" id="radar-dice" aria-live="polite"></p></div></div>
-  <p class="ficha-tecnica">Radar de información: puntaje de relevancia. Titulares inventados. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/radar-informacion.md">Cómo funciona</a></p>
+  <p class="ficha-tecnica">Radar de información: puntaje de relevancia. Titulares inventados. <button type="button" data-como="radar-informacion">Cómo funciona</button></p>
 </div></section>
 
 <section class="obra amarilla" id="mesa-agentes" aria-labelledby="t-mesa-agentes"><div class="ancho">
@@ -184,7 +184,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <div><div id="avance" aria-hidden="true"></div><p class="dice" id="mesa-dice" aria-live="polite"></p>
   <div class="fila"><button type="button" class="boton" id="devolver" hidden>Devolver</button><button type="button" class="boton suave" id="aprobar" hidden>Aprobar igual</button><button type="button" class="boton suave" id="mesa-otra">Otra tanda</button></div>
   <strong class="titulo-notas">Observaciones de la IA</strong><ul id="observaciones"></ul></div></div>
-  <p class="ficha-tecnica">Revisión automática con decisión humana. En esta demo, reglas de cálculo hacen el papel de la IA. <a href="https://github.com/nmunozcab/portafolio/blob/main/casos/mesa-agentes.md">Cómo funciona</a></p>
+  <p class="ficha-tecnica">Revisión automática con decisión humana. En esta demo, reglas de cálculo hacen el papel de la IA. <button type="button" data-como="mesa-agentes">Cómo funciona</button></p>
 </div></section>
 
 </main>
@@ -194,11 +194,11 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <button type="button" data-escribeme>Escríbeme</button>
   <a href="https://github.com/nmunozcab">GitHub</a>
   <a href="https://www.linkedin.com/in/nmunozcb">LinkedIn</a>
-  <a href="https://github.com/nmunozcab/portafolio">Código de esta página</a>
 </footer>
 <div class="barra"><button type="button" aria-label="Subir"><b aria-hidden="true">↑</b><span>Subir</span></button><a href="https://nicolas-munoz-cabello.vercel.app/">Historia laboral</a><a href="https://nicolas-munoz-cabello.vercel.app/conoceme/">Conóceme</a></div>
 <script src="barra.js?v=2"></script>
 <script src="escribeme.js?v=1"></script>
+<script src="como.js?v=1"></script>
 <script src="base.js?v=2"></script>
 <script src="linaje.js?v=1"></script>
 <script src="detector.js?v=2"></script>
