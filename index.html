@@ -62,7 +62,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
 @keyframes cerrar{from{transform:translateY(101%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.telon{display:none}header .ancho>:not(.portada){animation:none}}
 </style>
-<link rel="stylesheet" href="proyectos.css?v=17">
+<link rel="stylesheet" href="proyectos.css?v=18">
 </head>
 <body>
 <div class="telon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
@@ -209,17 +209,24 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
 </div></section>
 </div>
 
+<div class="pausa">
+<section class="despedida" aria-labelledby="t-despedida">
+  <h2 id="t-despedida">¿Qué quieres ver ahora?</h2>
+  <nav class="destinos" aria-label="Mis otras páginas">
+    <a href="https://nmunoz.cl/conoceme/"><b>Conóceme</b><span>Música, mangas e inventos</span></a>
+    <a href="https://nmunoz.cl/historia/"><b>Historia laboral</b><span>De la contabilidad a los datos</span></a>
+  </nav>
+  <p>¿O prefieres conversar? <button type="button" data-escribeme>Escríbeme</button></p>
+</section>
+</div>
 </main>
 <footer class="ancho">
-  <a href="https://nmunoz.cl/historia/">Historia laboral</a>
-  <a href="https://nmunoz.cl/conoceme/">Conóceme</a>
-  <button type="button" data-escribeme>Escríbeme</button>
   <a href="https://github.com/nmunozcab">GitHub</a>
   <a href="https://www.linkedin.com/in/nmunozcb">LinkedIn</a>
   <p>Página personal. No representa a mi empleador.</p>
 </footer>
 <div class="barra"><button type="button" aria-label="Subir"><b aria-hidden="true">↑</b><span>Subir</span></button><a href="https://nmunoz.cl/historia/">Historia laboral</a><a href="https://nmunoz.cl/conoceme/">Conóceme</a></div>
-<script src="barra.js?v=5"></script>
+<script src="barra.js?v=6"></script>
 <script src="escribeme.js?v=2"></script>
 <script src="como.js?v=1"></script>
 <script src="base.js?v=2"></script>
@@ -234,6 +241,6 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
 <script src="radar.js?v=2"></script>
 <script src="mesa.js?v=1"></script>
 <script src="portada.js?v=3"></script>
-<script src="vivo.js?v=1"></script>
+<script src="vivo.js?v=2"></script>
 </body>
 </html>

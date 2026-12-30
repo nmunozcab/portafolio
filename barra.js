@@ -4,6 +4,7 @@
   let paso = false, escribe = false;
   const ver = () => barra.classList.toggle("visible", paso && !escribe);
   new IntersectionObserver(([e]) => { paso = !e.isIntersecting && e.boundingClientRect.top < 0; ver(); }).observe(portada);
+  new IntersectionObserver(([e]) => barra.classList.toggle("sola", e.isIntersecting), { rootMargin: "0px 0px -25%" }).observe(document.querySelector(".destinos")); // al final queda solo el botón de subir
   const esTexto = (e) => e.target.matches?.("input[type=text],[contenteditable=true]");
   addEventListener("focusin", (e) => { escribe = esTexto(e); ver(); });
   addEventListener("focusout", () => { escribe = false; ver(); });
@@ -16,7 +17,7 @@
   document.querySelectorAll('a[href^="https://nmunoz.cl/"]').forEach((a) => a.addEventListener("click", (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     e.preventDefault();
-    telon.querySelector("b").textContent = a.textContent.trim() || "Inicio";
+    telon.querySelector("b").textContent = (a.querySelector("b") || a).textContent.trim() || "Inicio";
     telon.classList.add("cerrado");
     setTimeout(() => { location.href = a.href; }, 950);
   }));

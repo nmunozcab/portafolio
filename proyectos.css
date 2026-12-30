@@ -284,6 +284,7 @@
 /* Barra que te sigue: subir y pasar a la otra página */
 .barra{position:fixed;z-index:5;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;box-shadow:0 0 0 2px #14204a;translate:0 calc(100% + 40px);visibility:hidden;transition:translate .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
 .barra.visible{translate:0 0;visibility:visible}
+.barra.sola a{display:none}
 .barra>*{display:flex;align-items:center;justify-content:center;gap:8px;min-width:52px;min-height:52px;padding:0 16px;border:0;border-radius:0;background:#fff;color:#14204a;font:650 1rem/1.2 Onest,system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .barra>*+*{background:#f5c542;border-left:2px solid #14204a}
 .barra>:hover{background:#14204a;color:#fff}
@@ -385,3 +386,21 @@ footer button{padding:0;border:0;background:none;color:var(--acento);font:inheri
 .entrada>header{flex:1 0 auto;min-height:0}
 @media(min-width:920px){.entrada .marca{margin-bottom:clamp(16px,5svh,48px)}.entrada>.indice{padding-block:clamp(14px,3.5svh,36px) clamp(18px,4svh,44px)}.entrada h1{font-size:clamp(2.5rem,9svh,4rem)}.entrada>header{padding-block:16px}}
 @media(max-width:919px){.entrada>header{flex:none;min-height:100svh;display:grid;align-content:center}.entrada>header .ancho{width:100%}.entrada>.indice{min-height:100svh;display:grid;align-content:center;padding-block:20px 84px}.entrada .indice a{padding:clamp(8px,1.6svh,13px) 0}}
+
+/* Final: las tres páginas terminan igual, con las otras dos para elegir. Mismo bloque en la tarjeta y en el portafolio */
+.despedida{display:flex;flex-direction:column;justify-content:center;background:#f4f6fb;color:#0c1432;padding:40px 20px 100px}
+.despedida>*{width:100%;max-width:1120px;margin-inline:auto}
+.despedida h2{font-size:clamp(2.125rem,1.3rem + 3.6vw,4rem);line-height:1.05;letter-spacing:-.035em;text-wrap:balance}
+.despedida .destinos{display:grid;gap:12px;margin-top:28px}
+.despedida .destinos a{position:relative;display:grid;align-content:center;gap:4px;min-height:clamp(104px,18svh,132px);padding:14px 68px 14px 22px;background:#14204a;color:#fff;text-decoration:none;transition:background .25s,color .25s}
+.despedida .destinos b{font-size:clamp(1.625rem,1.2rem + 1.5vw,2.5rem);line-height:1.1;letter-spacing:-.03em}
+.despedida .destinos span{font-size:1.0625rem;line-height:1.35}
+.despedida .destinos a::after{content:"→";position:absolute;right:22px;top:50%;translate:0 -50%;font-size:2rem;line-height:1;transition:translate .25s}
+.despedida .destinos a:is(:hover,:focus-visible){background:#f5c642;color:#0c1432}
+.despedida .destinos a:hover::after{translate:6px -50%}
+.despedida>p{max-width:1120px;margin-top:22px;font-size:1.0625rem}
+.despedida>p button{min-height:44px;padding:0 4px;border:0;background:none;color:#2a45ad;font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+.despedida :focus-visible{outline-color:#3654c4}
+@media (min-width:720px){.despedida .destinos{grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}.despedida .destinos a{min-height:clamp(150px,32svh,260px);padding-left:30px}.despedida .destinos a::after{right:30px}}
+@media (min-width:920px){.despedida{padding-inline:clamp(20px,4vw,64px)}}
+@media (prefers-reduced-motion:reduce){.despedida .destinos a,.despedida .destinos a::after{transition:none}}

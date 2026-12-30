@@ -15,9 +15,9 @@
   });
 
   // Los cuadros de la sección que viene suben a medida que se baja
-  const uniones = obras.slice(0, -1).map((o, i) => {
+  const siguientes = [...obras.slice(1), document.querySelector(".despedida")], uniones = obras.map((o, i) => {
     const c = document.createElement("canvas"); c.className = "union"; c.setAttribute("aria-hidden", "true"); o.append(c);
-    return { c, g: c.getContext("2d"), color: getComputedStyle(obras[i + 1]).backgroundColor, azar: Array.from({ length: 300 }, Base.azar(i + 3)) };
+    return { c, g: c.getContext("2d"), color: getComputedStyle(siguientes[i]).backgroundColor, azar: Array.from({ length: 300 }, Base.azar(i + 3)) };
   });
   const unir = () => uniones.forEach(({ c, g, color, azar }) => {
     const r = c.getBoundingClientRect(); if (r.bottom < -40 || r.top > innerHeight + 40) return;
