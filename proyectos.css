@@ -336,10 +336,10 @@ footer button{padding:0;border:0;background:none;color:var(--acento);font:inheri
   .obra .cabeza{margin-bottom:clamp(20px,4svh,44px)}
   .mapa{height:clamp(320px,calc(100svh - var(--cab) - 190px),560px)}
   #mapa-pagos{height:clamp(240px,calc(100svh - var(--cab) - 184px),480px)}
-  #g-pregunta{height:clamp(220px,calc(100svh - var(--cab) - 250px),380px)}
+  #g-pregunta{height:clamp(190px,calc(100svh - var(--cab) - 310px),380px)}
   #g-cola{height:clamp(248px,calc(100svh - var(--cab) - 240px),440px)}
   .telefono{height:clamp(330px,calc(100svh - var(--cab) - 160px),520px)}
-  #guia{height:clamp(300px,calc(100svh - var(--cab) - 100px),440px)}
+  #guia{height:clamp(240px,calc(100svh - var(--cab) - 190px),440px)}
   .pizarron{max-width:min(560px,calc(100svh - var(--cab) - 16px))}
   #g-radar{max-width:min(560px,calc(100svh - var(--cab) - 16px))}
   #ventanas{gap:clamp(6px,1.2svh,12px) 8px}
@@ -361,7 +361,7 @@ footer button{padding:0;border:0;background:none;color:var(--acento);font:inheri
   .resuelto{margin-top:16px}
   .ve{margin-bottom:10px}
   .obra #vista{width:64px;height:64px}
-  #conocidos{gap:6px;margin:10px 0}
+  #conocidos{gap:4px;margin:6px 0}
   #conocidos button{min-height:44px}
   .barrio .cifras{margin:14px 0}
   #lecturas{margin:16px 0;min-height:13em}
@@ -373,3 +373,15 @@ footer button{padding:0;border:0;background:none;color:var(--acento);font:inheri
   .titulo-notas{margin-top:14px}
   #observaciones{min-height:180px}
 }
+
+/* Pausa: cada sección se queda quieta y completa un momento mientras bajas. --foco: desde dónde se ve si es más alta que la pantalla */
+.pausa::after{content:"";display:block;height:45svh}
+.pausa>*{position:sticky;top:var(--foco,0px);min-height:100svh}
+@media (max-width:919px){.pausa::after{height:38svh}}
+@media (max-height:519px){.pausa::after{content:none}.pausa>*{position:relative;top:0;min-height:0}}
+
+/* La portada y la lista de ejemplos se ven juntas en el computador; en el celular, una pantalla cada una */
+.pausa>.entrada{display:flex;flex-direction:column}
+.entrada>header{flex:1 0 auto;min-height:0}
+@media(min-width:920px){.entrada .marca{margin-bottom:clamp(16px,5svh,48px)}.entrada>.indice{padding-block:clamp(14px,3.5svh,36px) clamp(18px,4svh,44px)}.entrada h1{font-size:clamp(2.5rem,9svh,4rem)}.entrada>header{padding-block:16px}}
+@media(max-width:919px){.entrada>header{flex:none;min-height:100svh;display:grid;align-content:center}.entrada>header .ancho{width:100%}.entrada>.indice{min-height:100svh;display:grid;align-content:center;padding-block:20px 84px}.entrada .indice a{padding:clamp(8px,1.6svh,13px) 0}}

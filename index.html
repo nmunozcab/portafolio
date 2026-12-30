@@ -62,10 +62,11 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
 @keyframes cerrar{from{transform:translateY(101%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.telon{display:none}header .ancho>:not(.portada){animation:none}}
 </style>
-<link rel="stylesheet" href="proyectos.css?v=16">
+<link rel="stylesheet" href="proyectos.css?v=17">
 </head>
 <body>
 <div class="telon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
+<div class="pausa"><div class="entrada">
 <header><div class="ancho">
   <div class="marca"><a href="https://nmunoz.cl/" aria-label="Ir al inicio"><img src="assets/logo.svg?v=2" alt=""></a><div><strong>Portafolio de Nicolás Muñoz Cabello</strong><span>Ingeniero de Datos y Contador Auditor</span></div></div>
   <canvas class="portada" aria-hidden="true"></canvas>
@@ -85,7 +86,9 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <li><a href="#radar-informacion">¿Qué vale la pena leer hoy?</a></li>
   <li><a href="#mesa-agentes">¿Y si la IA revisa primero?</a></li>
 </ol></nav>
+</div></div>
 <main>
+<div class="pausa">
 <section class="obra noche" id="linaje" aria-labelledby="t-linaje"><div class="ancho">
   <div class="cabeza"><h2 id="t-linaje">¿A quién afecta si esto falla?</h2>
   <p>Toca cualquier parte para hacerla fallar. El mapa sigue el camino de los datos hasta llegar a las personas. Cada cuadro es una.</p></div>
@@ -94,7 +97,9 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <div class="fila"><button type="button" class="boton" id="critico">Buscar lo más delicado</button><button type="button" class="boton suave" id="reparar">Reparar todo</button></div>
   <p class="ficha-tecnica">Linaje de datos y análisis de impacto. <button type="button" data-como="linaje-impacto">Cómo funciona</button></p>
 </div></section>
+</div>
 
+<div class="pausa">
 <section class="obra azul" id="detector" aria-labelledby="t-detector"><div class="ancho">
   <div class="cabeza"><h2 id="t-detector">¿Se le escapa un pago raro al control?</h2>
   <p>Pon a prueba el detector: mueve un pago de más de $3.000.000 y busca dónde no lo nota. Lo compara con los 8 pagos más parecidos.</p></div>
@@ -103,7 +108,9 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <p class="dice" id="pago-dice" aria-live="polite"></p>
   <p class="ficha-tecnica">Detección de anomalías por vecinos cercanos. <button type="button" data-como="detector-pagos">Cómo funciona</button></p>
 </div></section>
+</div>
 
+<div class="pausa">
 <section class="obra clara" id="pregunta" aria-labelledby="t-preg"><div class="ancho">
   <div class="cabeza"><h2 id="t-preg">¿Y si le preguntas a tus datos?</h2>
   <p>Escribe como hablas. La frase se convierte en una consulta SQL y se calcula sobre 1.200 ventas ficticias.</p></div>
@@ -112,7 +119,9 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <div class="resuelto"><pre id="consulta-sql" aria-label="Consulta SQL"></pre><div><p class="dice" id="respuesta" aria-live="polite"></p><canvas id="g-pregunta" role="img"></canvas></div></div>
   <p class="ficha-tecnica">De lenguaje natural a SQL, con reglas y sin IA. <button type="button" data-como="preguntas-sql">Cómo funciona</button></p>
 </div></section>
+</div>
 
+<div class="pausa">
 <section class="obra amarilla" id="atasco" aria-labelledby="t-atasco"><div class="ancho">
   <div class="cabeza"><h2 id="t-atasco">¿Dónde se atasca el trabajo?</h2>
   <p>Cada cuadro sólido es una solicitud y cada marco es una persona. Si el marco está punteado, no tiene qué hacer. Reparte a las ocho hasta que nada se acumule.</p></div>
@@ -123,7 +132,9 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <div class="fila"><button type="button" class="boton suave" id="reiniciar">Empezar de nuevo</button></div>
   <p class="ficha-tecnica">Simulación de colas y capacidad. <button type="button" data-como="simulador-atascos">Cómo funciona</button></p>
 </div></section>
+</div>
 
+<div class="pausa">
 <section class="obra azul" id="chat-preciso" aria-labelledby="t-chat-preciso"><div class="ancho">
   <div class="cabeza"><h2 id="t-chat-preciso">¿Y si el chatbot no inventara?</h2>
   <p>Elige un tema o escribe. Responde con la frase exacta de la guía. Si duda, te pregunta. Si no está escrito, te lo dice.</p></div>
@@ -134,7 +145,9 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <div class="papel"><h3>Guía de viajes y gastos</h3><p>Es editable: cambia un monto y vuelve a preguntar.</p><ol id="guia"></ol></div></div>
   <p class="ficha-tecnica">Conversación guiada y respuestas con cita. Reglas, sin IA generativa. Guía ficticia. <button type="button" data-como="chat-preciso">Cómo funciona</button></p>
 </div></section>
+</div>
 
+<div class="pausa">
 <section class="obra noche" id="maquina-aprende" aria-labelledby="t-maquina-aprende"><div class="ancho">
   <div class="cabeza"><h2 id="t-maquina-aprende">¿Le enseñas algo a la máquina?</h2>
   <p>Dibuja con el dedo o el mouse. Conoce tres figuras. Si dibujas otra cosa, ponle nombre: la aprende con un solo ejemplo.</p></div>
@@ -146,7 +159,9 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <div class="fila"><button type="button" class="boton suave" id="borrar">Borrar dibujo</button><button type="button" class="boton suave" id="olvidar">Olvidar todo</button></div></div></div>
   <p class="ficha-tecnica">Aprendizaje por ejemplos. Tus dibujos no salen de este navegador. <button type="button" data-como="maquina-aprende">Cómo funciona</button></p>
 </div></section>
+</div>
 
+<div class="pausa">
 <section class="obra clara" id="automatizacion-auditorias" aria-labelledby="t-automatizacion-auditorias"><div class="ancho">
   <div class="cabeza"><h2 id="t-automatizacion-auditorias">¿Encuentras los 4 cambios?</h2>
   <p>Es la misma planilla en dos fechas. Alguien cambió cuatro datos. Búscalos a ojo y después deja que lo haga la máquina.</p></div>
@@ -156,7 +171,9 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <div class="fila"><button type="button" class="boton" id="cambios-maquina">Que lo haga la máquina</button><button type="button" class="boton suave" id="cambios-otra">Otra planilla</button></div>
   <p class="ficha-tecnica">Automatización de auditorías: comparación entre dos cortes. <button type="button" data-como="automatizacion-auditorias">Cómo funciona</button></p>
 </div></section>
+</div>
 
+<div class="pausa">
 <section class="obra noche" id="gestion-comunidades" aria-labelledby="t-gestion-comunidades"><div class="ancho">
   <div class="cabeza"><h2 id="t-gestion-comunidades">¿Quién pagó y quién falta?</h2>
   <p>Llegan transferencias y cada persona escribe el mensaje como quiere. El programa entiende de qué departamento es y le prende la luz.</p></div>
@@ -167,7 +184,9 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <div class="fila"><button type="button" class="boton" id="pago-todos">Recibir todos</button><button type="button" class="boton suave" id="pago-uno">Uno más</button><button type="button" class="boton suave" id="pago-reiniciar">De nuevo</button></div></div></div>
   <p class="ficha-tecnica">Gestión de comunidades: conciliación de pagos. <button type="button" data-como="gestion-comunidades">Cómo funciona</button></p>
 </div></section>
+</div>
 
+<div class="pausa">
 <section class="obra azul" id="radar-informacion" aria-labelledby="t-radar-informacion"><div class="ancho">
   <div class="cabeza"><h2 id="t-radar-informacion">¿Qué vale la pena leer hoy?</h2>
   <p>Elige tus temas. Lo que más te sirve se acerca al centro, y lo repetido o ajeno queda en la orilla.</p></div>
@@ -175,7 +194,9 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <div><strong>Me interesa</strong><div id="gustos"></div><ol id="lecturas"></ol><p class="dice" id="radar-dice" aria-live="polite"></p></div></div>
   <p class="ficha-tecnica">Radar de información: puntaje de relevancia. Titulares inventados. <button type="button" data-como="radar-informacion">Cómo funciona</button></p>
 </div></section>
+</div>
 
+<div class="pausa">
 <section class="obra amarilla" id="mesa-agentes" aria-labelledby="t-mesa-agentes"><div class="ancho">
   <div class="cabeza"><h2 id="t-mesa-agentes">¿Y si la IA revisa primero?</h2>
   <p>Llegan 12 trabajos. La IA los controla uno por uno, anota lo que no calza y a ti te deja solo lo que necesita una decisión.</p></div>
@@ -186,6 +207,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <strong class="titulo-notas">Observaciones de la IA</strong><ul id="observaciones"></ul></div></div>
   <p class="ficha-tecnica">Revisión automática con decisión humana. En esta demo, reglas de cálculo hacen el papel de la IA. <button type="button" data-como="mesa-agentes">Cómo funciona</button></p>
 </div></section>
+</div>
 
 </main>
 <footer class="ancho">
@@ -197,7 +219,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <p>Página personal. No representa a mi empleador.</p>
 </footer>
 <div class="barra"><button type="button" aria-label="Subir"><b aria-hidden="true">↑</b><span>Subir</span></button><a href="https://nmunoz.cl/historia/">Historia laboral</a><a href="https://nmunoz.cl/conoceme/">Conóceme</a></div>
-<script src="barra.js?v=4"></script>
+<script src="barra.js?v=5"></script>
 <script src="escribeme.js?v=2"></script>
 <script src="como.js?v=1"></script>
 <script src="base.js?v=2"></script>
