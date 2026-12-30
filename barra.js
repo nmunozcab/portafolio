@@ -36,3 +36,25 @@
   new ResizeObserver(enfocar).observe(regla); addEventListener("resize", enfocar); addEventListener("load", enfocar);
   const mira = new ResizeObserver(enfocar); secciones.forEach((s) => mira.observe(s));
 })();
+
+// Llegar a un ejemplo desde un enlace: salta directo y corrige mientras la página termina de armarse.
+// El salto suave del navegador a veces se cortaba a medio camino y dejaba a la persona en la portada
+(() => {
+  let turno = 0;
+  const soltar = () => { turno++; };
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((e) => addEventListener(e, soltar, { capture: true, passive: true }));
+  const llegar = (hash) => {
+    const caja = hash.length > 1 && document.getElementById(hash.slice(1))?.closest(".pausa");
+    if (!caja) return;
+    const mio = ++turno, fin = performance.now() + 1500;
+    const ajustar = () => {
+      if (mio !== turno) return; // la persona ya tomó el control
+      const falta = caja.getBoundingClientRect().top;
+      if (Math.abs(falta) > 1) scrollTo({ top: scrollY + falta, behavior: "instant" });
+      if (performance.now() < fin) setTimeout(ajustar, 50);
+    };
+    ajustar();
+  };
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener("click", () => setTimeout(() => llegar(a.hash))));
+  if (performance.getEntriesByType("navigation")[0]?.type === "navigate") { llegar(location.hash); addEventListener("load", () => { if (turno < 2) llegar(location.hash); }); }
+})();
