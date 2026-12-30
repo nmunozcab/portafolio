@@ -310,5 +310,6 @@ footer{padding-bottom:104px}
 @keyframes armar{from{--m:5px;--p:0%}60%{--m:15px}to{--m:24.5px;--p:145%}}
 .corte.reparte>*{animation:voltear .45s cubic-bezier(.2,.9,.2,1) calc(var(--i)*35ms) backwards}
 @keyframes voltear{from{transform:rotateX(90deg)}}
+footer p{flex-basis:100%;margin:0;font-size:.9375rem}
 footer a,footer button{display:inline-flex;align-items:center;min-height:44px}
 footer button{padding:0;border:0;background:none;color:var(--acento);font:inherit;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}

@@ -1,4 +1,4 @@
-// ¿Puedes esconder un pago raro? Mide qué tan lejos queda un pago de sus 8 vecinos más parecidos (k-NN).
+// ¿Se le escapa un pago raro al control? Mide qué tan lejos queda un pago de sus 8 vecinos más parecidos (k-NN).
 (() => {
   const { quieto, azar, lienzo, pesos, letra, solo } = Base;
   const r = azar(7), normal = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(6.283 * r());
@@ -28,7 +28,7 @@
     const mas = Math.min(99, Math.floor((comunes.filter((c) => c < puntaje).length / comunes.length) * 100));
     dice.dataset.estado = estado;
     if (antes !== estado) cambio = performance.now();
-    dice.textContent = visto ? `Detectado. Es más raro que el ${mas}% de los pagos.` : sobre ? "Lo lograste: pasó como uno más. Por eso un solo control nunca basta." : `No llama la atención, pero es muy chico. Prueba con más de ${pesos(META)}.`;
+    dice.textContent = visto ? `Detectado. Es más raro que el ${mas}% de los pagos.` : sobre ? "Se le escapó: pasó como uno más. Por eso un solo control nunca basta." : `No llama la atención, pero es muy chico. Prueba con más de ${pesos(META)}.`;
   };
   [hora, monto].forEach((i) => i.addEventListener("input", leer));
   const px = (x) => L + x * (W - L - 12), py = (y) => H - 34 - y * (H - 50);
@@ -69,7 +69,7 @@
     g.fillStyle = "#0c1432"; g.fillRect(izq ? x - a - 4 : x - 4, my - 11, a + 8, 22); g.fillStyle = "#fff"; g.fillText(n, x, my + 1);
   });
   leer();
-  // Al llegar, el pago pasea solo por el mapa. No muestra dónde esconderse: eso es el juego
+  // Al llegar, el pago pasea solo por el mapa. No muestra dónde falla el control: eso es el juego
   const suave = (k) => k * k * (3 - 2 * k), voz = () => dice.setAttribute("aria-live", "polite");
   solo(tela, async (espera) => {
     dice.setAttribute("aria-live", "off");

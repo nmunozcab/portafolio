@@ -5,7 +5,7 @@ Diez proyectos interactivos de datos, automatización y control. **[Pruébalos a
 | Proyecto | Qué responde |
 | --- | --- |
 | [Mapa de impacto](casos/linaje-impacto.md) | ¿A quién afecta si esto falla? |
-| [Detector de pagos raros](casos/detector-pagos.md) | ¿Puedes esconder un pago raro? |
+| [Detector de pagos raros](casos/detector-pagos.md) | ¿Se le escapa un pago raro al control? |
 | [Preguntas en español a SQL](casos/preguntas-sql.md) | ¿Y si le preguntas a tus datos? |
 | [Simulador de atascos](casos/simulador-atascos.md) | ¿Dónde se atasca el trabajo? |
 | [Chatbot que no inventa](casos/chat-preciso.md) | ¿Y si el chatbot no inventara? |

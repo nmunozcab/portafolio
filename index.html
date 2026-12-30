@@ -62,7 +62,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
 @keyframes cerrar{from{transform:translateY(101%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.telon{display:none}header .ancho>:not(.portada){animation:none}}
 </style>
-<link rel="stylesheet" href="proyectos.css?v=14">
+<link rel="stylesheet" href="proyectos.css?v=15">
 </head>
 <body>
 <div class="telon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
@@ -70,12 +70,12 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <div class="marca"><a href="https://nmunoz.cl/" aria-label="Ir al inicio"><img src="assets/logo.svg?v=2" alt=""></a><div><strong>Portafolio de Nicolás Muñoz Cabello</strong><span>Ingeniero de Datos y Contador Auditor</span></div></div>
   <canvas class="portada" aria-hidden="true"></canvas>
   <h1>Diez ideas que puedes probar</h1>
-  <p>Rompe un sistema, esconde un pago, enséñale a una máquina. Todo funciona aquí mismo, con datos ficticios.</p>
+  <p>Rompe un sistema, pon a prueba un control, enséñale a una máquina. Todo funciona aquí mismo, con datos ficticios.</p>
   <nav class="accesos" aria-label="Más sobre mí"><a class="volver" href="https://nmunoz.cl/historia/">Historia laboral</a><a class="volver" href="https://nmunoz.cl/conoceme/">Conóceme</a></nav>
 </div></header>
 <nav class="indice ancho" aria-label="Proyectos"><ol>
   <li><a href="#linaje">¿A quién afecta si esto falla?</a></li>
-  <li><a href="#detector">¿Puedes esconder un pago raro?</a></li>
+  <li><a href="#detector">¿Se le escapa un pago raro al control?</a></li>
   <li><a href="#pregunta">¿Y si le preguntas a tus datos?</a></li>
   <li><a href="#atasco">¿Dónde se atasca el trabajo?</a></li>
   <li><a href="#chat-preciso">¿Y si el chatbot no inventara?</a></li>
@@ -96,8 +96,8 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
 </div></section>
 
 <section class="obra azul" id="detector" aria-labelledby="t-detector"><div class="ancho">
-  <div class="cabeza"><h2 id="t-detector">¿Puedes esconder un pago raro?</h2>
-  <p>Arrastra tu pago y trata de pasar más de $3.000.000 sin que el detector lo note. Lo compara con los 8 pagos más parecidos.</p></div>
+  <div class="cabeza"><h2 id="t-detector">¿Se le escapa un pago raro al control?</h2>
+  <p>Pon a prueba el detector: mueve un pago de más de $3.000.000 y busca dónde no lo nota. Lo compara con los 8 pagos más parecidos.</p></div>
   <canvas id="mapa-pagos" role="img" aria-label="Mapa de pagos según hora y monto. Usa los controles de hora y monto para mover el tuyo."></canvas>
   <div class="palancas"><div><label for="hora">Hora <output id="hora-v" for="hora"></output></label><input type="range" id="hora" min="0" max="1000" value="900"></div><div><label for="monto">Monto <output id="monto-v" for="monto"></output></label><input type="range" id="monto" min="0" max="1000" value="880"></div></div>
   <p class="dice" id="pago-dice" aria-live="polite"></p>
@@ -194,6 +194,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
   <button type="button" data-escribeme>Escríbeme</button>
   <a href="https://github.com/nmunozcab">GitHub</a>
   <a href="https://www.linkedin.com/in/nmunozcb">LinkedIn</a>
+  <p>Página personal. No representa a mi empleador.</p>
 </footer>
 <div class="barra"><button type="button" aria-label="Subir"><b aria-hidden="true">↑</b><span>Subir</span></button><a href="https://nmunoz.cl/historia/">Historia laboral</a><a href="https://nmunoz.cl/conoceme/">Conóceme</a></div>
 <script src="barra.js?v=4"></script>
@@ -201,7 +202,7 @@ footer{padding-block:36px 56px;display:flex;flex-wrap:wrap;gap:10px 26px}
 <script src="como.js?v=1"></script>
 <script src="base.js?v=2"></script>
 <script src="linaje.js?v=1"></script>
-<script src="detector.js?v=2"></script>
+<script src="detector.js?v=3"></script>
 <script src="pregunta.js?v=2"></script>
 <script src="cola.js?v=2"></script>
 <script src="chat.js?v=3"></script>
