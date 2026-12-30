@@ -8,7 +8,7 @@
 #escribeme{width:min(480px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:28px 24px 20px;overflow:auto;border:0;border-radius:0;background:#fff;color:#14204a;font:400 1rem/1.5 Onest,system-ui,sans-serif;text-align:left;box-shadow:0 0 0 2px #14204a,12px 12px 0 #f5c642}
 #escribeme::backdrop{background:rgba(12,20,50,.72)}
 #escribeme h2{margin:0;padding:0;color:inherit;font-size:2.25rem;line-height:1;font-weight:700;letter-spacing:-.04em}
-#escribeme p{margin:12px 0 0;color:inherit;font-size:1rem;overflow-wrap:anywhere}
+#escribeme p{max-width:none;margin:12px 0 0;padding:0;color:inherit;font-size:1rem;overflow-wrap:anywhere}
 #escribeme form{margin:0}
 #escribeme label{display:block;margin-top:14px;font-weight:650}
 #escribeme :is(input,textarea){display:block;box-sizing:border-box;width:100%;min-height:48px;margin-top:4px;padding:10px 12px;border:2px solid #14204a;border-radius:0;background:#fff;color:#14204a;font:400 1.0625rem/1.4 Onest,system-ui,sans-serif}
