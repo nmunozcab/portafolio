@@ -57,15 +57,17 @@
   let acostado, cuadro, ancho;
   const medir = (w, h) => {
     acostado = w >= 860;
+    // En el celular el mapa puede ser bajo: la gente va en cuadros más chicos y las partes se reparten lo que queda
+    const bajo = !acostado && h < 420, tramo = (h - 101) / 3, filas = bajo ? [25, 25 + tramo, 25 + tramo * 2, h - 76] : [0.07, 0.31, 0.55, 0.73].map((k) => k * h);
     NODOS.forEach((n) => {
       // En pantallas anchas avanza hacia el lado; en el teléfono, hacia abajo
       const c = acostado ? [0.09, 0.36, 0.62, 0.86][n.capa] * w : ((n.fila + 0.5) / 4) * w;
-      const f = acostado ? ((n.fila + 0.5) / 4) * h : [0.07, 0.31, 0.55, 0.73][n.capa] * h;
+      const f = acostado ? ((n.fila + 0.5) / 4) * h : filas[n.capa];
       n.x = c; n.y = f - (acostado && n.gente ? 34 : 0);
       n.el.style.left = n.x + "px"; n.el.style.top = n.y + "px";
     });
     // Si el mapa es bajo, la gente va en más columnas para no tapar el nombre siguiente
-    [cuadro, ancho] = !acostado ? [5.5, Math.floor((w / 4 - 8) / 5.5)] : h < 510 ? [6, 36] : [9, 24];
+    [cuadro, ancho] = bajo ? [4, Math.floor((w / 4 - 8) / 4)] : !acostado ? [5.5, Math.floor((w / 4 - 8) / 5.5)] : h < 510 ? [6, 36] : [9, 24];
   };
   const llegada = (n) => (!n.gente ? n : acostado ? { x: n.x - 122, y: n.y } : { x: n.x, y: n.y - 24 }); // la línea termina antes del texto
   const curva = (l, k) => { // punto k (0 a 1) de la línea entre dos partes

@@ -61,17 +61,17 @@
   lienzo(tela, (w, h) => { W = w; H = h; l = w < 600 ? 10 : 15; }, (g, w, h, t, dt) => {
     if (dt) avanzar((dt / 1000) * RITMO * (quieto.matches ? 0.4 : 1));
     tiempo.textContent = horas(demora()); datos(); hechas.textContent = cuantas;
-    const alto = h / 4, desde = ancha.matches ? 12 : 62, // en pantallas angostas, la cola va debajo de su etapa
+    const alto = h / 4, bajo = !ancha.matches && alto < 110, desde = ancha.matches ? 12 : bajo ? 47 : 62, // en pantallas angostas, la cola va debajo de su etapa
       ir = (s, x, y) => { if (s.y === null) { s.y = y; } const k = quieto.matches ? 1 : 1 - 0.86 ** (dt / 16.7); s.x += (x - s.x) * k; s.y += (y - s.y) * k; };
     const puesto = l * 2.1, filas = Math.max(2, Math.floor((alto - desde - 8) / (l + 3)));
     ETAPAS.forEach((e, i) => {
       const y0 = i * alto + desde, atasco = e.li.classList.contains("atasco");
       for (let k = 0; k < Math.max(e.gente, ...e.en.map((x) => x.p + 1)); k++) { // cada puesto es una persona trabajando
-        const c = k % 3, f = Math.floor(k / 3), x = c * (puesto + 6), y = y0 + f * (puesto + 6), s = e.en.find((x) => x.p === k);
+        const porFila = bajo ? TOTAL : 3, c = k % porFila, f = Math.floor(k / porFila), x = c * (puesto + 6), y = y0 + f * (puesto + 6), s = e.en.find((x) => x.p === k);
         g.strokeStyle = "#14204a"; g.lineWidth = 2; g.globalAlpha = s ? 1 : 0.5; g.setLineDash(s ? [] : [4, 4]); g.strokeRect(x + 1, y + 1, puesto - 2, puesto - 2); g.setLineDash([]); g.globalAlpha = 1;
         if (s) { const p = Math.min(1, (reloj - s.ini) / (s.fin - s.ini)); g.fillStyle = "#14204a"; g.globalAlpha = 0.25; g.fillRect(x + 2, y + (puesto - 2) * (1 - p) + 1, puesto - 4, (puesto - 4) * p); g.globalAlpha = 1; ir(s, x + (puesto - l) / 2, y + (puesto - l) / 2); g.fillRect(s.x, s.y, l, l); }
       }
-      const x1 = puesto * 3 + 28, caben = Math.floor((w - x1 - 44) / (l + 3)) * filas;
+      const x1 = bajo ? (puesto + 6) * Math.max(3, e.gente) + 12 : puesto * 3 + 28, caben = Math.floor((w - x1 - 44) / (l + 3)) * filas;
       e.cola.forEach((s, k) => {
         const m = Math.min(k, caben - 1); ir(s, x1 + Math.floor(m / filas) * (l + 3), y0 + (m % filas) * (l + 3));
         g.fillStyle = atasco ? "#fff" : "#3654c4"; if (atasco) { g.fillStyle = "#14204a"; g.fillRect(s.x - 1.5, s.y - 1.5, l + 3, l + 3); g.fillStyle = "#fff"; } g.fillRect(s.x, s.y, l, l);

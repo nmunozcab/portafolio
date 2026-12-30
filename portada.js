@@ -120,11 +120,17 @@
       if (quieto.matches) quieta(); else pintar();
     };
 
+    let bajo = false, previo = scrollY;
     const cuadro = (t) => {
       if (!visible || document.hidden || quieto.matches) { corriendo = false; return; }
       const pasos = Math.min(5, Math.max(1, Math.round((t - antes) / 16.7)));
       antes = t;
       const radio = grande ? 120 : 64;
+      if (bajo) { // al bajar, los cuadros se quedan un poco atrás. Una vez por cuadro, no por aviso
+        bajo = false;
+        const delta = Math.max(-60, Math.min(60, scrollY - previo)); previo = scrollY;
+        for (let i = 0; i < total; i++) vy[i] -= delta * 0.05 * Math.random();
+      }
       // Se inclina hacia el mouse; sin mouse, se mece sola
       const metaY = puntero.dentro ? Math.max(-0.75, Math.min(0.75, ((puntero.x - cx) / ancho) * 1.5)) : Math.sin(t / 1500) * 0.5;
       const metaX = puntero.dentro ? Math.max(-0.45, Math.min(0.45, (-(puntero.y - cy) / alto) * 0.9)) : Math.sin(t / 2100) * 0.16;
@@ -156,7 +162,7 @@
     };
     const andar = () => {
       if (corriendo || !visible || quieto.matches) return;
-      corriendo = true; antes = performance.now();
+      corriendo = true; antes = performance.now(); previo = scrollY;
       requestAnimationFrame(cuadro);
     };
 
@@ -193,11 +199,8 @@
     document.documentElement.addEventListener("pointerleave", soltar);
     lienzo.addEventListener("pointerdown", (e) => { mover(e); estallar(puntero.x, puntero.y, 30); });
 
-    let previo = scrollY;
     addEventListener("scroll", () => {
-      const delta = Math.max(-60, Math.min(60, scrollY - previo));
-      previo = scrollY;
-      if (visible && !quieto.matches) for (let i = 0; i < total; i++) vy[i] -= delta * 0.05 * Math.random();
+      bajo = visible && !quieto.matches;
     }, { passive: true });
 
     new ResizeObserver(medir).observe(lienzo);

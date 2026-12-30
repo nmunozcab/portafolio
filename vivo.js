@@ -11,7 +11,7 @@
   });
   lista(".mapa,#mapa-pagos,#g-pregunta,#consulta-sql,.taller,.telefono,.papel,.pizarron,.cortes,.edificio,#g-radar,.hoja").forEach((e) => {
     e.classList.add("arma"); preparar(e);
-    e.addEventListener("animationend", (x) => { if (x.target === e && x.animationName === "armar") e.classList.remove("arma", "llega"); });
+    e.addEventListener("animationend", (x) => { if (x.target === e && x.animationName.startsWith("armar")) e.classList.remove("arma", "llega"); });
   });
 
   // Los cuadros de la sección que viene suben a medida que se baja

@@ -1,0 +1,163 @@
+/* Solo celular (se carga con media="(max-width:719px) and (min-height:520px)"): cada ejemplo cabe completo en una pantalla.
+   El dibujo de cada uno toma el espacio que sobra. Abajo quedan 78px para la barra que te sigue */
+.obra{padding:18px 0 78px}
+.obra>.ancho{display:flex;flex-direction:column;min-height:calc(100svh - 96px)}
+.obra .cabeza{gap:6px;margin-bottom:10px}
+.obra h2{font-size:1.5rem;line-height:1.08}
+.obra .cabeza p{max-width:none;font-size:.9375rem;line-height:1.36}
+.obra .dice{font-size:1rem;line-height:1.3;min-height:2.6em}
+.obra .boton{min-height:44px;padding:0 14px;font-size:.9375rem}
+.fila{flex-wrap:nowrap;gap:8px;margin-top:8px}
+.fila .boton{flex:1 1 auto}
+.obra .ficha-tecnica{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:4px!important;font-size:.8125rem;line-height:1.3}
+.ficha-tecnica button{flex:none}
+.cifras{flex-wrap:nowrap;justify-content:space-between;gap:12px;margin:0 0 8px}
+.cifras dt{font-size:.8125rem;line-height:1.25}
+.cifras dd{font-size:1.4rem}
+
+#linaje-dice,#cola-dice{min-height:3.9em}
+.mapa{flex:1 1 300px;height:auto;min-height:300px;margin-block:2px 8px}
+.mapa .parte{min-height:44px}
+
+#mapa-pagos{flex:1 1 230px;height:230px;min-height:0}
+.palancas{grid-template-columns:1fr 1fr;gap:0 18px;margin-block:8px 2px}
+.palancas label{font-size:.9375rem}
+
+#preguntar{flex-wrap:nowrap}
+#preguntar input{flex:1 1 0;min-height:46px;padding:0 10px;font-size:1rem}
+#preguntar .boton{width:auto;min-height:46px}
+#pregunta .sugerencias{display:grid;grid-template-columns:auto auto;gap:6px;margin-top:8px}
+#pregunta .sugerencias button{min-height:40px;padding:0 6px;font-size:.8125rem}
+.resuelto{flex:1;display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.resuelto>div{flex:1;display:flex;flex-direction:column}
+#consulta-sql{min-height:9em;padding:8px 12px;font-size:.75rem;line-height:1.4}
+#pregunta #respuesta{min-height:1.3em}
+#g-pregunta{flex:1 1 130px;height:130px;min-height:0;margin-top:4px}
+
+.taller{flex:1}
+.etapas{grid-template-rows:repeat(4,minmax(74px,1fr))}
+.etapas li{padding:4px 0}
+.etapas b,.etapas span{line-height:1.2}
+.etapas span{font-size:.8125rem}
+.mas-menos button{width:44px;height:40px}
+#g-cola{height:100%}
+#cola-dice{margin-top:4px}
+.etapas .atasco b{padding-block:0}
+#atasco .linea{width:calc(100% - 160px);min-height:44px;margin-top:4px;font-size:.875rem;line-height:1.25}
+#atasco .fila{align-self:flex-end;width:148px;margin-top:-44px}
+#atasco .fila .boton{padding:0 6px;font-size:.875rem}
+
+/* Dos vistas para lo que en el computador va lado a lado */
+.vistas{display:flex;margin-bottom:8px;border:2px solid currentColor}
+.vistas button{flex:1;min-height:40px;padding:0 8px;border:0;background:none;font-size:.9375rem;font-weight:650;cursor:pointer}
+.vistas [aria-pressed=true]{background:#fff;color:var(--suelo)}
+.amarilla .vistas [aria-pressed=true]{background:var(--suelo);color:#fff}
+
+.conversa{flex:1;display:flex;flex-direction:column}
+.conversa>div{flex:1;display:flex;flex-direction:column}
+.conversa:not(.otra) .papel,.conversa.otra>div:first-child,.conversa .titulo-temas,.conversa #chat-temas{display:none}
+.telefono{flex:1 1 300px;height:auto}
+#charla{flex:1 1 0px;padding:12px}
+#charla p{padding:8px 12px}
+.papel h3{font-size:1rem}
+.papel>p{margin-bottom:6px;font-size:.9375rem}
+#guia{flex:1 1 280px;height:0}
+#guia li{padding-block:8px}
+#guia li::before{top:8px}
+
+.escuela{flex:1;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-rows:auto;align-content:space-between;gap:8px 14px}
+.escuela>div:last-child{display:contents}
+.ve{flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;margin:0;font-size:.875rem;line-height:1.3}
+.obra #vista{width:100%;max-width:120px;height:auto;aspect-ratio:1}
+#aprende-dice,#conocidos,#ensenar,.escuela .fila{grid-column:1/-1;margin:0}
+#conocidos{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#conocidos button{display:grid;gap:0;align-content:center;justify-content:start;min-height:48px;padding:4px 10px;line-height:1.2}
+#conocidos small{font-size:.75rem}
+#ensenar input,#ensenar .boton{min-height:44px}
+
+#automatizacion-auditorias .cifras{justify-content:flex-start;gap:36px}
+.cortes{flex:1;grid-template-rows:1fr 1fr;gap:8px}
+.cortes>div{display:flex;flex-direction:column}
+.cortes h3{margin:0 0 3px;font-size:.9375rem}
+.corte{flex:1;grid-auto-rows:minmax(26px,1fr)}
+.obra .corte>*{min-height:0;font-size:.9375rem}
+#cambios-dice{margin-top:8px}
+
+/* El edificio a un lado y los mensajes al otro */
+.barrio{flex:1;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:12px}
+.edificio{grid-column:1;grid-row:1/4;display:flex;flex-direction:column;padding-top:46px}
+.edificio::before{top:18px}
+#ventanas{flex:1;grid-auto-rows:minmax(34px,1fr);gap:6px 5px;margin-inline:0;padding:10px 7px}
+#ventanas button{height:auto;font-size:.75rem;padding:0}
+#ventanas span{left:3px;top:1px}
+.base-edificio{margin-inline:0}
+.puerta{width:44px;height:32px}
+.barrio .cartola{order:0;min-height:12.4em;padding:12px}
+.cartola small{display:block;font-size:.8125rem;line-height:1.25}
+#mensaje{font-size:1.125rem;overflow-wrap:anywhere;margin-block:4px 6px}
+#lectura{font-size:.875rem;line-height:1.35}
+.barrio .cifras{display:grid;gap:8px}
+.barrio .fila{grid-column:1/-1}
+.barrio .fila .boton{padding:0 8px}
+
+.sala{flex:1;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:4px 12px}
+.sala>div{display:contents}
+#g-radar{grid-column:1;grid-row:1/3;align-self:center}
+.sala strong{align-self:end;font-size:.9375rem}
+#gustos{display:grid;grid-template-columns:1fr;align-self:start;gap:5px;margin:0}
+#gustos button{min-height:32px;padding:0 8px;font-size:.875rem}
+#lecturas,#radar-dice{grid-column:1/-1}
+#lecturas{display:grid;align-content:space-evenly;margin:6px 0 0;min-height:0}
+#lecturas li{padding:0 0 6px 38px}
+#lecturas li::before{width:26px;height:26px}
+#lecturas b{font-size:1rem;line-height:1.25}
+#lecturas span{font-size:.875rem;line-height:1.3;margin:0}
+
+.mesa{flex:1;display:flex;flex-direction:column;gap:10px}
+.hoja{flex:1 1 262px;min-height:262px;margin-right:10px;padding:14px;box-shadow:7px 7px 0 -1px #fbe7ae,8px 8px 0 1px var(--suelo)}
+.obra .hoja h3{margin-bottom:8px;font-size:1.3rem}
+.hoja dl div{padding-block:7px}
+.hoja .ok::after,.hoja .ojo::after{top:7px}
+.hoja .nota{padding-block:6px}
+.hoja .timbre{position:absolute;right:12px;top:10px;margin:0;padding:2px 8px;font-size:.875rem;background:#fff}
+#avance{margin:2px 0 8px}
+#avance i{width:20px;height:20px}
+#mesa-dice{min-height:2.6em}
+.titulo-notas,.mesa:not(.otra) #observaciones,.mesa.otra .hoja{display:none}
+.mesa.otra>div:last-child{flex:1;display:flex;flex-direction:column}
+.mesa.otra #observaciones{order:-1;flex:1;min-height:200px;margin:0 0 8px}
+#observaciones li{padding-block:6px;font-size:.9375rem}
+
+@media(max-height:719px){
+  .obra{padding-top:12px}
+  .obra>.ancho{min-height:calc(100svh - 90px)}
+  .obra h2{font-size:1.3rem}
+  .obra .cabeza{gap:4px;margin-bottom:6px}
+  .obra .cabeza p{font-size:.8438rem;line-height:1.32}
+  .obra .dice{font-size:.9375rem;line-height:1.25}
+  .cifras{margin-bottom:4px}
+  .cifras dd{font-size:1.2rem}
+  .obra .ficha-tecnica{font-size:.75rem;margin-top:0!important}
+  .obra .boton{min-height:42px}
+  .corte{grid-auto-rows:minmax(23px,1fr)}
+  .hoja dl div{padding-block:4px}
+  .hoja .ok::after,.hoja .ojo::after{top:4px}
+  .hoja{min-height:246px;flex-basis:246px}
+}
+@media(max-height:689px){
+  .cifras div{display:flex;align-items:baseline;gap:6px}
+  .cifras dd{font-size:1.05rem}
+  #atasco .cifras div,.barrio .cifras div{display:block}
+  .etapas{grid-template-rows:repeat(4,minmax(70px,1fr))}
+  #cola-dice{min-height:2.6em}
+  .corte{grid-auto-rows:minmax(22px,1fr)}
+  .obra .corte>*{font-size:.875rem}
+  .hoja{min-height:222px;flex-basis:222px;padding:10px 12px}
+  .hoja dl div{padding-block:3px}
+  .hoja .ok::after,.hoja .ojo::after{top:3px}
+  #lecturas li{padding-bottom:3px}
+  #lecturas b{font-size:.9375rem;line-height:1.2}
+  #lecturas span{font-size:.8125rem}
+  #gustos button{min-height:29px}
+  .mapa{min-height:290px;flex-basis:290px}
+}

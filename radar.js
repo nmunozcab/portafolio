@@ -39,10 +39,10 @@
     g.textAlign = "center"; g.textBaseline = "middle";
     [...NOTAS].sort((a, b) => a.p - b.p).forEach((n) => {
       n.r = quieto.matches || !dt ? meta(n) : n.r + (meta(n) - n.r) * (1 - 0.93 ** (dt / 16.7));
-      const [a, b] = lugar(n), d = (((giro - n.a) % 6.2832) + 6.2832) % 6.2832, brillo = quieto.matches ? 0 : Math.max(0, 1 - d / 1.2), top = n.puesto, l = (top ? 30 : n.p ? 15 : 9) + brillo * 4;
+      const [a, b] = lugar(n), d = (((giro - n.a) % 6.2832) + 6.2832) % 6.2832, brillo = quieto.matches ? 0 : Math.max(0, 1 - d / 1.2), top = n.puesto, l = (top ? (R < 130 ? 21 : 30) : n.p ? 15 : 9) + brillo * 4;
       g.fillStyle = top ? "#f5c542" : n.p ? "#a9bbf5" : "#5469b5"; g.fillRect(a - l / 2, b - l / 2, l, l);
       if (n === elegida) { g.strokeStyle = "#fff"; g.lineWidth = 2; g.strokeRect(a - l / 2 - 5, b - l / 2 - 5, l + 10, l + 10); }
-      if (top) { g.fillStyle = "#14204a"; g.font = letra(700, 18); g.fillText(top, a, b + 1); }
+      if (top) { g.fillStyle = "#14204a"; g.font = letra(700, R < 130 ? 14 : 18); g.fillText(top, a, b + 1); }
     });
   }).ajustar;
   calcular();
