@@ -28,7 +28,7 @@
   const caja = document.createElement("dialog");
   caja.id = "escribeme";
   caja.setAttribute("aria-labelledby", "t-escribeme");
-  caja.innerHTML = `<h2 id="t-escribeme" tabindex="-1">Escríbeme</h2><p class="intro">Me llega directo al correo y te respondo ahí.</p>
+  caja.innerHTML = `<h2 id="t-escribeme" tabindex="-1">Escríbeme</h2><p class="nota-escribeme">Me llega directo al correo y te respondo ahí.</p>
 <form><label>Tu nombre<input name="nombre" type="text" autocomplete="name" maxlength="120" required></label>
 <label>Tu correo<input name="correo" type="email" autocomplete="email" maxlength="160" required></label>
 <label>Tu mensaje<textarea name="mensaje" maxlength="4000" required></textarea></label>
@@ -37,7 +37,7 @@
   document.head.append(estilo);
   document.body.append(caja);
   const $ = (s) => caja.querySelector(s);
-  const form = $("form"), enviar = $("form button"), falla = $(".falla"), titulo = $("h2"), intro = $(".intro");
+  const form = $("form"), enviar = $("form button"), falla = $(".falla"), titulo = $("h2"), intro = $(".nota-escribeme");
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
